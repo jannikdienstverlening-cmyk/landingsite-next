@@ -1,5 +1,5 @@
 {
-  "version": "2026-11-27",
+  "version": "2026-11-29",
   "rules": {
     "onePrimaryIntentPerPage": true,
     "doorwayPagesAllowed": false,
@@ -8,8 +8,8 @@
   "pages": [
     { "path": "/", "primaryKeyword": "website laten maken", "intent": "brede commerciële oriëntatie en pakketkeuze" },
     { "path": "/landingspagina-laten-maken", "primaryKeyword": "landingspagina laten maken", "intent": "één landingspagina vergelijken en bestellen" },
-    { "path": "/website-laten-maken-zzp", "primaryKeyword": "website laten maken zzp", "intent": "pakket kiezen als zelfstandige" },
-    { "path": "/kosten-website-laten-maken", "primaryKeyword": "wat kost een website laten maken", "intent": "prijsopbouw en terugkerende kosten begrijpen" },
+    { "path": "/website-laten-maken-zzp", "primaryKeyword": "website laten maken zzp", "intent": "als zelfstandige bepalen welke website bij je diensten past" },
+    { "path": "/kosten-website-laten-maken", "primaryKeyword": "wat kost een website laten maken", "intent": "de totale kosten van een website vergelijken, inclusief bouw en beheer" },
     { "path": "/werk", "primaryKeyword": "voorbeelden websites laten maken", "intent": "echt opgeleverd werk controleren" },
     { "path": "/blog", "primaryKeyword": "webdesign blog voor ondernemers", "intent": "praktische informatie over website-inhoud, ontwerp en beheer lezen" },
     { "path": "/blog/hoe-test-je-de-snelheid-van-je-website", "primaryKeyword": "website snelheid testen", "intent": "zelf de laadsnelheid en responsiviteit van een zakelijke website praktisch controleren" },

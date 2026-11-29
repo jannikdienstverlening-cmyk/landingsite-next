@@ -11,13 +11,13 @@ const content = seoPage('/website-laten-maken-zzp')
 export const metadata: Metadata = seoMetadata(content)
 
 export default function WebsiteForSoleTraderPage() {
-  const example = portfolioProjects[0]
+  const example = portfolioProjects.find((project) => project.slug === 'ontwikkelbegeleiding-rh')!
   const schema = { '@graph': [breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Website laten maken voor zzp', path: content.slug }]), serviceSchema('Website laten maken voor zzp', content.description, content.slug)] }
   return (
     <SeoPage breadcrumbs={[{ label: 'Website laten maken voor zzp', href: content.slug }]} schema={schema}>
       <header className="seo-hero">
         <div className="studio-shell seo-hero__grid">
-          <div><p className="overline">Voor zelfstandigen en kleine dienstverleners</p><h1>{content.h1}</h1><p className="seo-hero__intro">Je start online, ziet vooraf de eerste maandbetaling en levert je informatie aan via de beveiligde intake. Er is geen verplichte verkoopafspraak. Als iets inhoudelijk niet duidelijk is, nemen we daar gericht contact over op.</p></div>
+          <div><p className="overline">Voor zelfstandigen en kleine dienstverleners</p><h1>{content.h1}</h1><p className="seo-hero__intro">Krijg je vaak dezelfde vragen voordat iemand je inhuurt? Ik bouw een website waarop je laat zien welk werk je doet, voor wie en hoe iemand een afspraak maakt. Jij levert je verhaal en foto’s aan; ik regel de bouw en het beheer.</p></div>
           <dl className="seo-hero__facts"><div><dt>Starten</dt><dd>Eerste maand veilig betalen</dd></div><div><dt>Aanleveren</dt><dd>Online intake na betaling</dd></div><div><dt>Eerste versie</dt><dd>Binnen 48 uur na betaling en complete intake</dd></div></dl>
         </div>
         <div className="studio-shell"><StartCta compact /><PageProvenance updatedAt={content.updatedAt} /></div>
@@ -27,8 +27,8 @@ export default function WebsiteForSoleTraderPage() {
         <div className="studio-shell seo-section__split">
           <div className="seo-section__intro"><p className="overline">De noodzakelijke basis</p><h2>Een kleine website moet vooral vragen beantwoorden.</h2><p>Een bezoeker wil weten wat je doet, of het bij zijn situatie past, waarom hij je kan vertrouwen en hoe contact opnemen werkt. Extra pagina’s zijn pas nuttig wanneer ze een eigen onderwerp of zoekvraag bedienen.</p></div>
           <div className="seo-editorial-list">
-            <article><h3>Aanbod</h3><p>De dienst, doelgroep en belangrijkste uitkomst staan bovenaan in gewone taal.</p></article>
-            <article><h3>Bewijs</h3><p>Echte projecten, ervaring, werkwijze of publiceerbare klantreacties ondersteunen je verhaal.</p></article>
+            <article><h3>Begin met je dienst</h3><p>Ben je schilder? Vertel of je binnen of buiten werkt, in welke regio en voor wat voor klussen mensen bij je terechtkunnen.</p></article>
+            <article><h3>Laat je werk zien</h3><p>Kies een klus die je vaker wilt doen. Zet bij de foto wat de opdracht was en wat je hebt gemaakt. Zo kan een nieuwe klant zich er iets bij voorstellen.</p></article>
             <article><h3>Praktische informatie</h3><p>Prijsrichting, planning en wat de klant aanlevert worden niet verstopt.</p></article>
             <article><h3>Contact</h3><p>Het formulier sluit aan op de informatie die je nodig hebt om een aanvraag te beoordelen.</p></article>
           </div>

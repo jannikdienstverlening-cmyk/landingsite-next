@@ -35,6 +35,10 @@ const nextConfig: NextConfig = {
       has: [{ type: 'host', value: 'landingsite.nl' }],
       destination: 'https://www.landingsite.nl/:path*',
       permanent: true,
+    }, {
+      source: '/favicon.ico',
+      destination: '/favicon.png',
+      permanent: true,
     }]
   },
   async headers() {

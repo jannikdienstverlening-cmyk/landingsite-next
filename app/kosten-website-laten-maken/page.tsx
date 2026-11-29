@@ -22,14 +22,14 @@ export default function WebsiteCostsPage() {
       </header>
 
       <section className="seo-section seo-light" data-analytics-view="pricing_view">
-        <div className="studio-shell"><div className="section-heading"><p className="overline">Volledige berekening</p><h2>Wat betaal je bij de start en daarna?</h2><p>Stripe toont vóór bevestiging de factuurgegevens en het terugkerende bedrag. Onderstaande bedragen komen uit dezelfde centrale configuratie als de checkout.</p></div>
+        <div className="studio-shell"><div className="section-heading"><p className="overline">Even rekenen</p><h2>Wat kost je website over een jaar?</h2><p>Blijf je twaalf maanden, dan betaal je in totaal <strong>{euro(commercialConfig.management.monthlyPrice * 12)} inclusief btw</strong> voor de website en het beheer. Je betaalt niet vooruit voor een jaar: elke maand betaal je {euro(commercialConfig.management.monthlyPrice)} en je kunt maandelijks opzeggen.</p></div>
           <div className="seo-price-table-wrap"><table className="seo-price-table"><caption className="sr-only">Eerste maandbetaling, inbegrepen btw en maandbedrag voor website en beheer</caption><thead><tr><th scope="col">Aanbod</th><th scope="col">Bouw</th><th scope="col">Eerste betaling incl. btw</th><th scope="col">Waarvan btw</th><th scope="col">Excl. btw</th><th scope="col">Daarna</th></tr></thead><tbody>{entries.map(([id, item]) => { const initial = packageFirstPayment(id); return <tr key={id}><th scope="row">{item.name}</th><td data-label="Bouw">Inbegrepen</td><td data-label="Eerste betaling incl. btw"><strong>{euro(initial)}</strong></td><td data-label="Waarvan btw">{euro(vatFor(initial), 2)}</td><td data-label="Excl. btw">{euro(amountExcludingVat(initial), 2)}</td><td data-label="Daarna">{euro(commercialConfig.management.monthlyPrice)} p/m incl. btw</td></tr> })}</tbody></table></div>
         </div>
       </section>
 
       <section className="seo-section">
         <div className="studio-shell seo-section__split">
-          <div className="seo-section__intro"><p className="overline">Dit zit erbij</p><h2>Eén aanbod voor je bedrijf.</h2><p>Websitebouw, hosting en beheer vallen onder hetzelfde maandbedrag. Er zijn geen verschillende pakketten om uit te kiezen.</p></div>
+          <div className="seo-section__intro"><p className="overline">Offertes vergelijken</p><h2>Wat zit er in de prijs?</h2><p>Vergelijk niet alleen de bouwprijs. Tel bij een eenmalige offerte ook de hosting, het onderhoud en de kosten van latere wijzigingen op. Bij ons zitten bouw en beheer in één maandbedrag.</p></div>
           <div className="seo-editorial-list"><article><h3>{websiteOffer.name}</h3><p>Maximaal {websiteOffer.pages} kernpagina’s, teksten op basis van de intake, een contactformulier en {websiteOffer.correctionRounds} gebundelde aanpassingsrondes.</p></article></div>
         </div>
       </section>
@@ -37,7 +37,7 @@ export default function WebsiteCostsPage() {
       <section className="seo-section seo-light">
         <div className="studio-shell seo-decision">
           <div><h2>In het maandbedrag</h2><ul>{commercialConfig.management.features.map((feature) => <li key={feature}>{feature}</li>)}</ul><p>Niet-gebruikte wijzigingstijd wordt niet meegenomen naar een volgende maand.</p></div>
-          <div><h2>Mogelijke extra kosten</h2><ul><li>Domeinregistratie wanneer je die nog niet zelf hebt</li><li>Betaalde externe software, lettertypen of beeldmateriaal na voorafgaand akkoord</li><li>Nieuwe pagina’s, functies, koppelingen of uitgebreide aanvullende copy</li><li>Webshops, ledenomgevingen, meertaligheid, fotografie en grote migraties</li></ul><p>Grotere uitbreidingen worden vooraf apart geprijsd. We publiceren geen verzonnen gemiddelde marktprijzen.</p></div>
+          <div><h2>Mogelijke extra kosten</h2><ul><li>Domeinregistratie wanneer je die nog niet zelf hebt</li><li>Betaalde externe software, lettertypen of beeldmateriaal na voorafgaand akkoord</li><li>Nieuwe pagina’s, functies, koppelingen of uitgebreide aanvullende copy</li><li>Webshops, ledenomgevingen, meertaligheid, fotografie en grote migraties</li></ul><p>Voor extra werk krijg je vooraf een aparte prijs. Wil je na opzegging ook de code en het ontwerp meenemen? Lees dan de <Link href="/algemene-voorwaarden#website-overname">afspraken over de optionele overname</Link>.</p></div>
         </div>
       </section>
 

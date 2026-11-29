@@ -73,6 +73,7 @@
   .seo-breadcrumbs { padding-top: 20px; }
   .seo-hero { padding: 54px 0 64px; }
   .seo-hero h1 { font-size: clamp(2.65rem, 12vw, 3.35rem); }
+  .seo-page .seo-hero--landing h1 { font-size: 2.15rem; hyphens: auto; overflow-wrap: anywhere; }
   .seo-section { padding: 68px 0; }
   .seo-editorial-list article, .seo-company-facts > div { grid-template-columns: 1fr; gap: 8px; }
   .seo-decision { grid-template-columns: 1fr; }

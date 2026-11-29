@@ -20,7 +20,7 @@ const faqs = [
 ]
 
 export default function LandingPageServicePage() {
-  const example = portfolioProjects[0]
+  const example = portfolioProjects.find((project) => project.slug === 'dippingpools')!
   const schema = {
     '@graph': [
       breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Landingspagina laten maken', path: content.slug }]),
@@ -30,9 +30,9 @@ export default function LandingPageServicePage() {
 
   return (
     <SeoPage breadcrumbs={[{ label: 'Landingspagina laten maken', href: content.slug }]} schema={schema}>
-      <header className="seo-hero">
+      <header className="seo-hero seo-hero--landing">
         <div className="studio-shell seo-hero__grid">
-          <div><p className="overline">Eén pagina · één hoofdactie</p><h1>{content.h1}</h1><p className="seo-hero__intro">Een landingspagina laat bezoekers zonder omwegen zien wat je aanbiedt, voor wie het bedoeld is en hoe ze reageren. Je krijgt indexeerbare HTML, een mobiele uitwerking en een formulier dat vóór oplevering wordt gecontroleerd.</p></div>
+          <div><p className="overline">Eén pagina · één hoofdactie</p><h1>{content.h1}</h1><p className="seo-hero__intro">Adverteer je voor één dienst? Stuur bezoekers dan naar die dienst, niet naar je algemene homepage. Ik bouw een pagina waarop je klant je aanbod bekijkt en meteen een offerte of kennismaking kan aanvragen.</p></div>
           <dl className="seo-hero__facts"><div><dt>Bouw</dt><dd>Inbegrepen</dd></div><div><dt>Eerste betaling</dt><dd>{euro(packageFirstPayment(websiteOffer.packageId))} incl. btw</dd></div><div><dt>Daarna</dt><dd>{euro(commercialConfig.management.monthlyPrice)} p/m incl. btw</dd></div></dl>
         </div>
         <div className="studio-shell"><StartCta compact /><PageProvenance updatedAt={content.updatedAt} /></div>
@@ -49,7 +49,7 @@ export default function LandingPageServicePage() {
         <div className="studio-shell seo-section__split">
           <div className="seo-section__intro"><p className="overline">Bouw inbegrepen</p><h2>Dit bouwen we voor je.</h2><p>Een landingspagina valt binnen hetzelfde aanbod als een compacte website tot {websiteOffer.pages} pagina’s. De volgorde volgt uit je aanbod en de vragen die een bezoeker vóór contact moet beantwoorden.</p></div>
           <div className="seo-editorial-list">
-            <article><h3>Aanbod en doelgroep</h3><p>De hero benoemt direct de dienst, de bedoelde klant en de volgende stap.</p></article>
+            <article><h3>Aanbod en doelgroep</h3><p>Bovenaan staat wat je doet en voor wie. Beloof je in je advertentie een offerte? Dan staat daar ook de knop om die aan te vragen.</p></article>
             <article><h3>Uitleg en bewijs</h3><p>Voordelen, werkwijze, echte reviews of projecten en veelgestelde vragen krijgen een logische plek. Alleen aangeleverd en controleerbaar bewijs wordt gebruikt.</p></article>
             <article><h3>Formulier</h3><p>Eén contact- of leadformulier vraagt alleen informatie die nodig is om de aanvraag op te volgen.</p></article>
             <article><h3>Technische basis</h3><p>Mobiele weergave, title, meta description, headingstructuur en formulierwerking worden gecontroleerd.</p></article>
@@ -60,13 +60,13 @@ export default function LandingPageServicePage() {
 
       <section className="seo-section seo-light">
         <div className="studio-shell seo-section__split">
-          <div><p className="overline">Echt project</p><h2>Een duidelijke pagina voor aanbod en contact.</h2><p>{example.description}</p><p><Link href={`/werk#${example.slug}`} data-analytics-event="case_view" data-analytics-project={example.slug}>Bekijk de uitgewerkte case</Link></p></div>
+          <div><p className="overline">Echt project</p><h2>Van modelkeuze naar offerte.</h2><p>Op {example.name} neemt het offerteformulier de modelkeuze van de bezoeker mee. Die hoeft dus niet opnieuw uit te leggen welk zwembad hij bedoelt. Ook op een landingspagina hoort de volgende stap aan te sluiten op wat je net hebt bekeken.</p><p><Link href={`/werk#${example.slug}`} data-analytics-event="case_view" data-analytics-project={example.slug}>Bekijk de uitgewerkte case</Link></p></div>
           <BrowserFrame project={example} />
         </div>
       </section>
 
       <section className="seo-section">
-        <div className="studio-shell"><div className="section-heading"><h2>Je website en beheer voor één maandbedrag.</h2><p>Of je één landingspagina of een compacte website nodig hebt: er is één aanbod, met bouw en beheer inbegrepen.</p></div><PackageStrip /></div>
+        <div className="studio-shell"><div className="section-heading"><h2>Wat kost een landingspagina?</h2><p>{euro(commercialConfig.management.monthlyPrice)} per maand inclusief btw, zonder aparte bouwkosten. <Link href="/kosten-website-laten-maken">Bekijk wat je betaalt over een jaar</Link>.</p></div><PackageStrip /></div>
       </section>
 
       <section className="seo-section">
