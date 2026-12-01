@@ -12,14 +12,14 @@ test('public founder uses the approved cartoon, never the retired portrait', () 
     }
   }
   assert.match(readFileSync('components/studio-site.tsx', 'utf8'), /<FounderPortrait\s*\/>/)
-  assert.match(readFileSync('components/founder-portrait.tsx', 'utf8'), /jannik-cartoon-story-v2\.webp/)
-  assert.doesNotMatch(readFileSync('components/founder-portrait.tsx', 'utf8'), /jannik-cartoon-builder\.webp|founder-portrait__tile/)
+  assert.match(readFileSync('components/founder-portrait.tsx', 'utf8'), /jannik-pop-upboek\.webp/)
+  assert.doesNotMatch(readFileSync('components/founder-portrait.tsx', 'utf8'), /jannik-cartoon-(?:builder|story-v2)\.webp|founder-portrait__tile/)
   assert.match(readFileSync('components/founder-portrait.tsx', 'utf8'), /AI-illustratie/)
   assert.match(readFileSync('app/layout.tsx', 'utf8'), /import '\.\/founder-portrait\.css'/)
 })
 
 test('cartoon atlas has eight portrait frames and stays below 100 kB', async () => {
-  const data = readFileSync('public/images/jannik-cartoon-story-v2.webp')
+  const data = readFileSync('public/images/jannik-pop-upboek.webp')
   const metadata = await sharp(data).metadata()
   assert.equal(metadata.format, 'webp')
   assert.equal(metadata.width, 1536)

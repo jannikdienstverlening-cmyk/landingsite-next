@@ -102,9 +102,9 @@ const coreSeoPages: SeoPageEntry[] = [
     description: `Bekijk ${portfolioProjects.map(project => project.name).join(', ')}: gemaakte websites met screenshots en live links.`,
     canonical: `${baseUrl}/werk`,
     h1: 'Zo kan jouw website eruitzien.',
-    author: 'Jannik', reviewer: 'Jannik', verifiedAt: '2026-11-04', updatedAt: '2026-11-04',
+    author: 'Jannik', reviewer: 'Jannik', verifiedAt: '2026-12-01', updatedAt: '2026-12-01',
     indexable: true, includedInSitemap: true,
-    sources: ['data/portfolio.ts', 'lokale projectscreenshots', 'docs/portfolio/2026-10-11.md', 'docs/portfolio/2026-11-04.md'],
+    sources: ['data/portfolio.ts', 'lokale projectscreenshots', 'docs/portfolio/2026-12-01.md'],
     relatedPages: ['/', '/landingspagina-laten-maken', '/website-laten-maken-zzp', '/over-landingsite', '/start'],
   },
   {

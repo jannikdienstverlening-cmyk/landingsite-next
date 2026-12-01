@@ -3,7 +3,7 @@
 .experience-founder figcaption { padding-top: 12px; font-size: 14px; line-height: 1.5; color: #4e6058; }
 .experience-founder figcaption small { display: block; margin-top: 4px; font-size: 12px; }
 .founder-portrait__stage { position: relative; aspect-ratio: 3 / 4; }
-.founder-portrait__frames { position: absolute; inset: 0; overflow: hidden; background: #97aa83; }
+.founder-portrait__frames { position: absolute; inset: 0; overflow: hidden; background: #f5e1c4; }
 /* One compressed atlas holds eight poses; the final pose is the no-motion fallback. */
 .experience-founder .founder-portrait__story { display: block; position: absolute; left: 0; top: 0; width: 400%; max-width: none; height: 200%; transform: translate(-75%, -50%); pointer-events: none; }
 .founder-portrait__replay { position: absolute; bottom: 12px; right: 12px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid #819785; border-radius: 50%; background: #f7f8f4; color: #143c32; cursor: pointer; }

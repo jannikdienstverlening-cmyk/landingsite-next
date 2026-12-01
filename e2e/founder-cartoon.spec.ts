@@ -10,7 +10,8 @@ async function openFounder(page: Page) {
   const portrait = page.locator('.experience-founder')
   await portrait.scrollIntoViewIfNeeded()
   await expect.poll(() => portrait.locator('img').evaluate((node: HTMLImageElement) => node.complete && node.naturalWidth > 0)).toBe(true)
-  await expect(portrait.locator('img')).toHaveAttribute('src', '/images/jannik-cartoon-story-v2.webp')
+  await expect(portrait.getByRole('img', { name: /Papieren Jannik vouwt een boek open/ })).toHaveAttribute('src', '/images/jannik-pop-upboek.webp')
+  await expect(page.locator('img[src*="jannik-cartoon-story-v2"]')).toHaveCount(0)
   await expect(page.locator('img[src*="jannik-founder-studio"]')).toHaveCount(0)
   await expect(page.locator('img[src*="jannik-cartoon-builder"]')).toHaveCount(0)
   return portrait

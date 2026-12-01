@@ -28,7 +28,7 @@ export function FounderPortrait() {
   return <figure ref={ref} className="experience-founder" data-motion={motionAllowed} data-running={running} data-finished={finished}>
     <div className="founder-portrait__stage">
       <div key={run} className="founder-portrait__frames">
-        <Image className="founder-portrait__story" src="/images/jannik-cartoon-story-v2.webp" alt="Cartoon van Jannik die een website bouwt, een scheef blokje opvangt en afsluit met een duim omhoog en een knipoog" width={1536} height={1024} unoptimized onLoad={() => setImageReady(true)} onAnimationEnd={event => {
+        <Image className="founder-portrait__story" src="/images/jannik-pop-upboek.webp" alt="Papieren Jannik vouwt een boek open. Er springt een website uit en hij zet de muisaanwijzer op de knop." width={1536} height={1024} unoptimized onLoad={() => setImageReady(true)} onAnimationEnd={event => {
           if (event.animationName === 'founder-build-story') setFinished(true)
         }} />
       </div>
