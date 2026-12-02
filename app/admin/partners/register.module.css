@@ -1,0 +1,31 @@
+.page { min-height: 100vh; padding: 2rem 1.25rem 4rem; background: #f1f6f3; color: #102c22; font-family: system-ui, sans-serif; }
+.wrap { max-width: 62rem; margin: auto; }
+.back, .page summary { color: #12563d; font-weight: 650; }
+.header, .sectionHead, .cardHead, .inline, .controls { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+.header { align-items: end; margin: 2rem 0; }
+.page h1, .page h2, .page h3, .page p, .page dd { margin: 0; }
+.page h1 { font-size: clamp(2.15rem, 5vw, 3.25rem); letter-spacing: -.05em; }
+.page p, .page footer, .page dt { color: #465e53; }
+.page section { margin-top: 2rem; }
+.page section > p, .page footer { padding-block: .6rem; }
+.page label, .fields { display: grid; gap: .35rem; }
+.page label { font-size: .85rem; font-weight: 650; }
+.inline { align-items: end; justify-content: start; gap: .5rem; }
+.page input, .page button { font: inherit; padding: .6rem .8rem; border-radius: .55rem; }
+.page input { min-width: 0; max-width: 100%; color: #102c22; border: 1px solid #879e93; background: white; }
+.page button { border: 1px solid #12563d; background: #12563d; color: white; font-weight: 650; cursor: pointer; }
+.card, .notice { margin-top: .8rem; background: white; border: 1px solid #c9d8d0; border-radius: 1rem; padding: 1.25rem; overflow-wrap: anywhere; }
+.badge { background: #e8f1eb; padding: .35rem .7rem; border-radius: 1rem; font-size: .8rem; }
+.page dl { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(12rem,100%),1fr)); gap: .8rem; padding-block: 1rem; margin: 1rem 0 .4rem; border-block: 1px solid #e2eae5; }
+.page dt { font-size: .85rem; }
+.page dd { font-weight: 650; margin-top: .2rem; }
+.controls { justify-content: start; margin-top: .8rem; }
+.page summary { cursor: pointer; padding: .45rem 0; }
+.fields { gap: .7rem; padding: .8rem 0; }
+.page footer { margin-top: 2rem; font-size: .9rem; }
+.totals { width: 100%; margin: 1rem 0; border-collapse: collapse; table-layout: fixed; }
+.totals caption { text-align: left; font-weight: 650; margin-bottom: .5rem; }
+.totals th, .totals td { padding: .6rem; text-align: left; border-bottom: 1px solid #c9d8d0; overflow-wrap: anywhere; }
+.totals thead { background: #e2eee7; font-size: .85rem; }
+.steps { padding-left: 1.4rem; max-width: 72ch; }
+.steps li { padding-left: .3rem; margin-block: .65rem; }
