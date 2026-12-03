@@ -57,6 +57,7 @@ test('intake stays locked after an unavailable payment and can retry', async ({ 
   await page.goto('/intake/cs_test_browsercheck')
   await expect(page.getByRole('heading', { name: 'Je betaalbevestiging' })).toBeVisible()
   await expect(page.locator('#intake-form')).toHaveCount(0)
+  await expect(page.getByRole('navigation', { name: 'Contact met Jannik over je website' })).toHaveCount(0)
   paid = true
   await page.getByRole('button', { name: 'Opnieuw controleren' }).click()
   await expect(page.getByLabel('Bedrijfsnaam')).toBeVisible()
@@ -71,8 +72,11 @@ test('intake waits for payment confirmation before showing any form', async ({ p
   await page.goto('/intake/cs_test_browsercheck')
   await expect(page.getByText('Betaling veilig controleren…')).toBeVisible()
   await expect(page.locator('#intake-form')).toHaveCount(0)
+  await expect(page.getByText('Betaling ontvangen', { exact: true })).toHaveCount(0)
+  await expect(page.getByRole('link', { name: 'App Jannik' })).toHaveCount(0)
   await page.clock.runFor(3500)
   await expect(page.getByLabel('Bedrijfsnaam')).toBeVisible()
+  await expect(page.getByRole('link', { name: 'App Jannik' })).toBeVisible()
   expect(checks).toBe(2)
 })
 
@@ -105,6 +109,34 @@ test('generation status without a signed token is rejected without polling', asy
 })
 
 for (const width of [390, 1440]) {
+  test(`paid contact opens separately and keeps the intake on ${width}px`, async ({ page, context }, testInfo) => {
+    await page.setViewportSize({ width, height: 900 })
+    await page.route('**/api/order?*', route => route.fulfill({ json: { order: { id: 'test-order', status: 'paid', pakket: 'pro' } } }))
+    await page.goto('/intake/cs_test_browsercheck')
+    await expect(page.getByText('Betaling ontvangen', { exact: true })).toBeVisible()
+    const contact = page.getByRole('navigation', { name: 'Contact met Jannik over je website' })
+    const formLink = contact.getByRole('link', { name: 'Contactformulier' })
+    const appLink = contact.getByRole('link', { name: 'App Jannik' })
+    await expect(formLink).toHaveAttribute('href', '/#contact')
+    await expect(appLink).toHaveAttribute('href', 'https://wa.me/31653928832')
+    for (const link of [formLink, appLink]) {
+      await expect(link).toHaveAttribute('target', '_blank')
+      await expect(link).toHaveAttribute('rel', /noreferrer/)
+    }
+    await expect(page.locator('.intake-shell')).toHaveCSS('background-color', 'rgb(246, 247, 242)')
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width)
+    await page.screenshot({ path: testInfo.outputPath(`paid-contact-${width}.png`) })
+    await page.getByLabel('Bedrijfsnaam').fill('Testbedrijf')
+    const newTab = context.waitForEvent('page')
+    await formLink.click()
+    const tab = await newTab
+    await expect(tab).toHaveURL(/\/#contact$/)
+    await expect(tab.locator('#contact').getByRole('button', { name: 'Vraag versturen' })).toBeVisible()
+    expect(await tab.evaluate(() => document.referrer)).toBe('')
+    await tab.close()
+    await expect(page.getByLabel('Bedrijfsnaam')).toHaveValue('Testbedrijf')
+  })
+
   test(`checkout and blocked intake fit on ${width}px`, async ({ page }, testInfo) => {
     await page.setViewportSize({ width, height: 900 })
     await page.goto('/start?pakket=pro')

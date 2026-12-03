@@ -4,12 +4,10 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { useParams, useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
+import { CircleCheck, Mail, MessageCircle } from 'lucide-react'
 import { trackMarketingEvent } from '@/lib/analytics'
+import { BUSINESS } from '@/lib/business'
 import type { Pakket } from '@/lib/supabase'
-
-const css = `
-  .intake-shell{min-height:100vh;background:#0a0b0d;color:#fffdf8}.intake-nav{height:68px;display:flex;align-items:center;border-bottom:1px solid #2b2d31;background:#0a0b0df2;position:sticky;top:0;z-index:10}.intake-nav>div{width:min(920px,calc(100% - 36px));margin:auto;display:flex;justify-content:space-between;align-items:center}.intake-logo{font-family:var(--font-syne),sans-serif;font-weight:800;text-decoration:none;color:#fffdf8}.intake-logo span{color:#245cff}.secure{font-size:.72rem;color:#8f908b}.intake-wrap{width:min(780px,calc(100% - 32px));margin:auto;padding:64px 0 110px}.intake-head{margin-bottom:34px}.badge{display:inline-flex;padding:7px 10px;border:1px solid #3a3c41;border-radius:3px;color:#ff6a2a;font-size:.68rem;font-weight:800;text-transform:uppercase}.step{color:#245cff;font:700 .72rem var(--font-dm-mono),monospace;text-transform:uppercase;margin:22px 0 10px}.intake-head h1{font-family:var(--font-syne),sans-serif;font-size:3.8rem;line-height:1;margin:0 0 18px}.intake-head p{color:#aaa9a4;max-width:660px}.progress{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:28px 0 0}.progress span{height:3px;background:#303238}.progress span.is-active{background:#245cff}.panel{background:#f3efe7;color:#121315;border:1px solid #d7d1c7;border-radius:6px;padding:42px}.section-title{font-family:var(--font-syne),sans-serif;font-size:1.45rem;margin:0 0 24px}.field{margin-bottom:20px}.field label{display:block;font-weight:800;font-size:.78rem;margin-bottom:8px}.field label span{color:#245cff}.field input,.field textarea{width:100%;border:1px solid #bdb7ad;border-radius:2px;background:#fffdf8;color:#121315;padding:14px 15px;font:inherit}.field textarea{min-height:116px;resize:vertical}.field input:focus,.field textarea:focus{outline:3px solid #ff6a2a;border-color:#245cff}.hint{font-size:.74rem;color:#6d6b65;margin:7px 0 0}.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}.subpanel{padding:20px;border:1px solid #d7d1c7;background:#ebe6dc;margin-bottom:16px}.upload-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.upload{position:relative;padding:22px;border:1px dashed #aaa39a;background:#ebe6dc}.upload strong{display:block;font-size:.86rem}.upload small{display:block;color:#6d6b65;margin:5px 0 12px}.upload input{width:100%;font-size:.78rem}.upload img{width:100%;height:120px;object-fit:contain;background:#fff;border-radius:2px;margin-bottom:12px}.error{padding:14px 16px;border-left:3px solid #c43c2c;background:#fff0ef;color:#8d281d;margin-bottom:22px;font-size:.85rem}.step-actions{display:flex;justify-content:space-between;gap:14px;margin-top:34px}.step-actions button{min-height:52px;border:1px solid #245cff;border-radius:4px;padding:13px 22px;font:inherit;font-weight:850;cursor:pointer}.step-actions .back{background:transparent;color:#121315}.step-actions .next,.step-actions .submit{margin-left:auto;background:#245cff;color:#fff}.step-actions button:hover{transform:translateY(-1px)}.step-actions button:disabled{opacity:.55;cursor:wait}.review{border-top:1px solid #d7d1c7;padding-top:22px;color:#4d4c47}.review strong{color:#121315}.loading{min-height:70vh;display:grid;place-items:center;color:#aaa9a4;text-align:center}.loading-dot{width:42px;height:42px;border:3px solid #303238;border-top-color:#245cff;border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 18px}@keyframes spin{to{transform:rotate(360deg)}}@media(max-width:620px){.pair,.upload-grid{grid-template-columns:1fr}.intake-wrap{padding-top:42px}.secure{display:none}.panel{padding:25px 18px}.intake-head h1{font-size:2.75rem}.step-actions{flex-direction:column-reverse}.step-actions button{width:100%}.step-actions .next,.step-actions .submit{margin-left:0}.progress{gap:4px}}
-`
 
 const initialForm = {
   bedrijfsnaam: '', niche: '', beschrijving: '', primaire_actie: '', usp_1: '', usp_2: '', usp_3: '', contacttelefoon: '', contactemail: '',
@@ -33,6 +31,10 @@ const stepTitles = ['Bedrijf en aanbod', 'Doelgroep en bewijs', 'Pagina-inhoud',
 
 export default function IntakePage() {
   const { session_id } = useParams<{ session_id: string }>()
+  return <OrderIntake key={session_id} session_id={session_id} />
+}
+
+function OrderIntake({ session_id }: { session_id: string }) {
   const router = useRouter()
   const [pakket, setPakket] = useState<Pakket>('starter')
   const [step, setStep] = useState(0)
@@ -151,9 +153,9 @@ export default function IntakePage() {
     }
   }
 
-  if (loading) return <><style>{css}</style><div className="intake-shell"><div className="loading"><div><div className="loading-dot" /><p>Betaling veilig controleren…</p></div></div></div></>
+  if (loading) return <main className="loading" role="status"><div><div className="loading-dot" /><p>Betaling veilig controleren…</p></div></main>
 
-  if (!authorized) return <><style>{css}</style><div className="intake-shell"><main className="intake-wrap">
+  if (!authorized) return <main className="intake-wrap">
     <h1>Je betaalbevestiging</h1>
     <p role="status">{error}</p>
     <div className="step-actions"><button className="next" type="button" onClick={() => {
@@ -162,15 +164,25 @@ export default function IntakePage() {
       setCheckAttempt(current => current + 1)
     }}>Opnieuw controleren</button></div>
     <p><Link href="/#contact">Hulp bij je betaling</Link></p>
-  </main></div></>
+  </main>
 
   const field = (id: keyof FormState, label: string, options: Partial<React.ComponentProps<typeof Field>> = {}) => <Field id={id} label={label} value={form[id]} onChange={value => set(id, value)} {...options} />
   const richPackage = pakket === 'pro' || pakket === 'premium'
 
-  return <><style>{css}</style><div className="intake-shell">
+  return <>
     <nav className="intake-nav"><div><Link href="/" className="intake-logo">landing<span>site</span>.nl</Link><span className="secure">Beveiligde intake · concept wordt bewaard</span></div></nav>
     <main className="intake-wrap">
-      <header className="intake-head"><span className="badge">Jouw website</span><p className="step">Stap {step + 1} van 5 · {stepTitles[step]}</p><h1>Vertel wat de website moet doen.</h1><p>Deze vragen helpen ons je website te bouwen. Je concept blijft in deze browser bewaard.</p><div className="progress" aria-label={`Voortgang: stap ${step + 1} van 5`}>{stepTitles.map((title, index) => <span className={index <= step ? 'is-active' : ''} key={title} />)}</div></header>
+      <header className="intake-head">
+        <p className="payment-received"><CircleCheck size={18} aria-hidden="true" /> Betaling ontvangen</p>
+        <h1>Vertel me over je website.</h1>
+        <p>Vul hieronder de intake in, dan weet ik wat ik voor je ga bouwen. Wil je iets met me bespreken? Stuur me gerust een bericht.</p>
+        <nav className="intake-contact" aria-label="Contact met Jannik over je website">
+          <a href={BUSINESS.contactPath} target="_blank" rel="noopener noreferrer"><Mail size={18} aria-hidden="true" /> Contactformulier</a>
+          <a href={BUSINESS.whatsappUrl} target="_blank" rel="noopener noreferrer"><MessageCircle size={18} aria-hidden="true" /> App Jannik</a>
+        </nav>
+        <p className="step">Stap {step + 1} van 5 · {stepTitles[step]}</p>
+        <div className="progress" aria-label={`Voortgang: stap ${step + 1} van 5`}>{stepTitles.map((title, index) => <span className={index <= step ? 'is-active' : ''} key={title} />)}</div>
+      </header>
       {error && <div className="error" role="alert">{error}</div>}
       <form className="panel" id="intake-form" onSubmit={submit}>
         {step === 0 && <><h2 className="section-title">Bedrijf en aanbod</h2>{field('bedrijfsnaam', 'Bedrijfsnaam', { required: true })}{field('niche', 'Branche of specialisme', { required: true })}{field('beschrijving', 'Wat bied je aan?', { required: true, textarea: true, hint: 'Beschrijf je aanbod, voor wie het is en wat het oplevert. We verzinnen geen resultaten of keurmerken.' })}{field('primaire_actie', 'Wat moet een bezoeker vooral doen?', { required: true, placeholder: 'Bijv. een kennismaking plannen' })}</>}
@@ -181,5 +193,5 @@ export default function IntakePage() {
         <div className="step-actions">{step > 0 && <button className="back" type="button" onClick={() => setStep(current => current - 1)}>Vorige stap</button>}{step < 4 ? <button className="next" type="button" onClick={nextStep}>Volgende stap</button> : <button className="submit" type="submit" disabled={submitting || Boolean(uploading)}>{submitting ? 'Eerste versie starten…' : 'Intake versturen'}</button>}</div>
       </form>
     </main>
-  </div></>
+  </>
 }

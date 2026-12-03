@@ -1,0 +1,72 @@
+.intake-shell {
+  --paper: #f6f7f2;
+  --wash: #e8eee7;
+  --ink: #203f35;
+  --muted: #4e6258;
+  --line: #cbd5cc;
+  --action: #285b46;
+  --action-hover: #1d4434;
+  min-height: 100vh;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.6 var(--font-calm-sans), Arial, sans-serif;
+
+  & .intake-nav { border-bottom: 1px solid var(--line); }
+  & .intake-nav > div, & .intake-wrap { width: min(760px, calc(100% - 40px)); margin-inline: auto; }
+  & .intake-nav > div { min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  & .intake-logo { font-size: 21px; font-weight: 700; text-decoration: none; }
+  & .intake-logo span { color: var(--action); }
+  & .secure, & .hint, & .upload small, & .step { color: var(--muted); font-size: 14px; }
+  & .intake-wrap { padding-block: 44px 80px; }
+  & .intake-head { margin-bottom: 24px; }
+  & h1, & .section-title { font-family: var(--font-calm-serif), Georgia, serif; font-weight: 400; line-height: 1.15; }
+  & h1 { margin: 0 0 12px; font-size: 46px; }
+  & .intake-head p { max-width: 62ch; margin: 0; color: var(--muted); }
+  & .intake-head .payment-received { display: flex; align-items: center; gap: 8px; color: var(--action); font-size: 15px; font-weight: 600; margin-bottom: 12px; }
+  & .intake-contact { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 32px; }
+  & .intake-contact a, & .step-actions button { min-height: 46px; border: 1px solid var(--action); border-radius: 4px; padding: 9px 16px; font: inherit; font-weight: 600; }
+  & .intake-contact a { display: inline-flex; align-items: center; justify-content: center; gap: 8px; color: var(--action); text-decoration: none; }
+  & .intake-contact a:hover, & .step-actions .back:hover { background: var(--wash); }
+  & :focus-visible { outline: 3px solid var(--action); outline-offset: 3px; }
+  & .progress { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 8px; }
+  & .progress span { height: 3px; background: var(--line); }
+  & .progress .is-active { background: var(--action); }
+  & .panel { padding: 32px; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+  & .section-title { margin: 0 0 24px; font-size: 30px; }
+  & .field { margin-bottom: 20px; }
+  & .field label, & .upload strong { display: block; font-weight: 600; margin-bottom: 6px; }
+  & .field input, & .field textarea { width: 100%; padding: 11px 12px; border: 1px solid #849688; border-radius: 4px; background: #fff; color: var(--ink); }
+  & .field textarea { min-height: 110px; resize: vertical; }
+  & .hint { margin: 6px 0 0; }
+  & .pair, & .upload-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  & .subpanel, & .upload { padding: 18px; border: 1px solid var(--line); background: var(--wash); margin-bottom: 16px; }
+  & .upload { border-style: dashed; }
+  & .upload small { display: block; margin-bottom: 12px; }
+  & .upload input { width: 100%; }
+  & .upload img { width: 100%; height: 120px; object-fit: contain; background: white; }
+  & .error { padding: 12px 16px; margin-bottom: 20px; border-left: 3px solid #a74325; color: #77321e; background: #fbefea; }
+  & .step-actions { display: flex; gap: 12px; margin-top: 24px; }
+  & .step-actions button { cursor: pointer; background: var(--action); color: #fff; }
+  & .step-actions button:hover { background: var(--action-hover); }
+  & .step-actions button:disabled { opacity: .65; cursor: wait; }
+  & .step-actions .back { color: var(--action); background: transparent; }
+  & form .next, & form .submit { margin-left: auto; }
+  & .review { border-top: 1px solid var(--line); padding-top: 20px; }
+  & .loading { min-height: 70vh; display: grid; place-items: center; text-align: center; color: var(--muted); }
+  & .loading-dot { width: 32px; height: 32px; margin: auto; border: 3px solid var(--line); border-top-color: var(--action); border-radius: 50%; animation: intake-spin .85s linear infinite; }
+}
+
+@keyframes intake-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .intake-shell .loading-dot { animation: none; } }
+@media (max-width: 620px) {
+  .intake-shell {
+    & .secure { display: none; }
+    & .intake-wrap { padding-block: 30px 56px; }
+    & h1 { font-size: 34px; }
+    & .panel { padding: 22px 16px; }
+    & .section-title { font-size: 26px; }
+    & .pair, & .upload-grid { grid-template-columns: 1fr; gap: 0; }
+    & .intake-contact a { flex: 1 1 auto; }
+    & .step-actions { flex-wrap: wrap; }
+  }
+}
