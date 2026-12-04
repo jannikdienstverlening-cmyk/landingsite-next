@@ -30,6 +30,100 @@ const baseUrl = 'https://www.landingsite.nl'
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: 'hoe-controleer-je-of-een-webpagina-indexeerbaar-is',
+    status: 'published',
+    title: 'Hoe controleer je of een webpagina indexeerbaar is?',
+    description: 'Controleer stap voor stap of Google een specifieke webpagina kan bereiken, verwerken en als voorkeursversie kan herkennen.',
+    excerpt: 'Een pagina die online staat, is niet automatisch geschikt voor opname in Google. Met deze controle vind je blokkades in de statuscode, robots-instellingen, canonical, links en sitemap.',
+    category: 'SEO',
+    primaryKeyword: 'webpagina indexeerbaar controleren',
+    secondaryKeywords: ['pagina indexeren Google', 'URL-inspectie gebruiken', 'noindex controleren'],
+    searchIntent: 'Zelf controleren of een specifieke webpagina technisch door Google kan worden geïndexeerd',
+    publishedAt: '2026-12-04',
+    updatedAt: '2026-12-04',
+    author: 'Jannik',
+    reviewer: 'Jannik',
+    readingTime: '6 minuten',
+    sources: [
+      'https://developers.google.com/search/docs/essentials/technical',
+      'https://support.google.com/webmasters/answer/9012289',
+      'https://developers.google.com/search/docs/crawling-indexing/block-indexing',
+      'https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls',
+      'https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap',
+    ],
+    sections: [
+      {
+        heading: 'Begin met één exacte, openbare URL',
+        paragraphs: [
+          'Controleer steeds de volledige URL die je in Google wilt laten verschijnen. Let op het protocol, het subdomein, het pad en een eventuele afsluitende schuine streep. Verschillende varianten kunnen naar dezelfde inhoud leiden, maar voor de controle moet duidelijk zijn welke versie de voorkeur heeft.',
+          'Open de URL in een privévenster waarin je niet bent ingelogd. Een pagina achter een login of andere toegangsbeperking is niet openbaar bereikbaar voor Googlebot. Controleer meteen of de bedoelde inhoud zichtbaar is en of de URL niet ongemerkt naar een andere pagina doorstuurt.',
+        ],
+      },
+      {
+        heading: 'Controleer statuscode en zichtbare inhoud',
+        paragraphs: [
+          'Google noemt drie technische basisvoorwaarden: Googlebot mag niet zijn geblokkeerd, de pagina moet een HTTP-status 200 teruggeven en de pagina moet indexeerbare inhoud bevatten. Een foutpagina, serverfout of omleiding is dus niet dezelfde indexeerbare URL als een normaal werkende inhoudspagina.',
+          'Gebruik de URL-inspectie in Google Search Console en kies voor een live test. Bekijk bij Paginabeschikbaarheid of de pagina kan worden opgehaald. Open daarna de geteste pagina om de gerenderde HTML en schermafbeelding te bekijken. Zo zie je of Google de hoofdtekst en belangrijke links werkelijk ontvangt, in plaats van alleen een lege of onvolledige basispagina.',
+        ],
+        bullets: [
+          'De bedoelde URL geeft een succesvolle pagina terug. Wees alert op een redirect, 404 of serverfout.',
+          'De hoofdtekst staat in de HTML die de inspectietool heeft opgehaald.',
+          'De pagina is zonder account, wachtwoord of tijdelijke toegangslink bereikbaar.',
+        ],
+      },
+      {
+        heading: 'Haal crawlen en indexeren niet door elkaar',
+        paragraphs: [
+          'Een regel in robots.txt bepaalt in de eerste plaats welke URL’s een crawler mag bezoeken. Het is geen betrouwbare manier om een webpagina uit de zoekresultaten te houden. Google waarschuwt dat een geblokkeerde URL nog zonder inhoudsbeschrijving in de zoekresultaten kan verschijnen wanneer andere pagina’s ernaar verwijzen.',
+          'De noindex-regel is bedoeld om opname in de index tegen te houden. Die regel kan in een metatag of HTTP-header staan. Google moet de pagina wel kunnen crawlen om noindex te zien. Blokkeer daarom niet tegelijk de crawl via robots.txt wanneer je verwacht dat Google een noindex-regel verwerkt.',
+          'Wil je juist dat de pagina indexeerbaar is, controleer dan in de live URL-inspectie afzonderlijk of crawlen is toegestaan en of indexeren is toegestaan. Laat een ontwikkelaar of websitebeheerder een onverwachte robots- of noindex-instelling aanpassen.',
+        ],
+      },
+      {
+        heading: 'Controleer de canonical van de pagina',
+        paragraphs: [
+          'Een canonical geeft aan welke URL je als voorkeursversie van gelijke of sterk vergelijkbare inhoud ziet. Voor een zelfstandige pagina is een zelfverwijzende canonical meestal de duidelijkste keuze: de canonical wijst dan naar precies de openbare voorkeurs-URL die je controleert.',
+          'Vergelijk in URL-inspectie de door jou opgegeven canonical met de door Google gekozen canonical. Wijst de canonical naar een andere pagina, dan vraag je in feite om die andere URL als voorkeursversie te behandelen. Houd er rekening mee dat de live test niet alle duplicaat- en canonicalsituaties beoordeelt; gebruik daarom ook de gegevens van de geïndexeerde versie zodra die beschikbaar zijn.',
+        ],
+      },
+      {
+        heading: 'Maak de pagina vindbaar via links en sitemap',
+        paragraphs: [
+          'Een technisch toegankelijke pagina moet nog worden ontdekt. Link vanaf een relevante, openbare pagina naar de nieuwe URL met een gewone HTML-link. Een losse URL die alleen in een bericht, advertentie of intern systeem voorkomt, kan voor een crawler veel lastiger te vinden zijn.',
+          'Controleer daarnaast of de voorkeurs-URL in de XML-sitemap staat wanneer je website een sitemap gebruikt. Neem daarin alleen de canonical URL op en gebruik dezelfde schrijfwijze als in de interne links. Een sitemap helpt Google URL’s te ontdekken, maar indienen is een aanwijzing en geen garantie dat een pagina wordt gecrawld of geïndexeerd.',
+        ],
+      },
+      {
+        heading: 'Lees de live test en de indexstatus apart',
+        paragraphs: [
+          'De live test onderzoekt de huidige versie van de pagina. De standaardweergave van URL-inspectie beschrijft wat Google van een eerdere crawl of indexeringspoging kent. Na een aanpassing kunnen die twee uitkomsten tijdelijk verschillen. Noteer daarom ook de datum van de laatste crawl.',
+          'Een positieve live test betekent dat Google de pagina waarschijnlijk kan crawlen en verwerken. Het is geen belofte dat de URL wordt opgenomen of zichtbaar wordt in de zoekresultaten. De live test controleert bijvoorbeeld niet alle duplicaat-, kwaliteits-, beveiligings- en handmatige situaties.',
+          'Los eerst de concrete blokkade op en voer de live test opnieuw uit. Daarna kun je voor één belangrijke URL indexering aanvragen. Controleer later in URL-inspectie of Google de pagina heeft gecrawld, welke canonical is gekozen en of de indexstatus is gewijzigd.',
+        ],
+      },
+      {
+        heading: 'Gebruik een vaste eindcontrole',
+        paragraphs: [
+          'Leg per URL vast wat je hebt gecontroleerd en wanneer. Zo voorkom je dat je alleen op de melding bovenaan Search Console afgaat en een onderliggende canonical, noindex of foutstatus mist.',
+        ],
+        bullets: [
+          'De exacte voorkeurs-URL is openbaar en geeft de bedoelde pagina terug.',
+          'Googlebot mag de URL crawlen en de pagina geeft een succesvolle status terug.',
+          'De gerenderde HTML bevat de belangrijkste zichtbare inhoud.',
+          'Er staat geen onverwachte noindex-regel in de HTML of HTTP-headers.',
+          'De opgegeven canonical wijst naar de bedoelde voorkeurs-URL.',
+          'Minstens één relevante openbare pagina linkt naar de URL.',
+          'De canonical URL staat, indien gebruikt, consequent in de sitemap.',
+        ],
+      },
+    ],
+    relatedLinks: [
+      { label: 'Kies een duidelijke, stabiele URL', href: '/blog/hoe-kies-je-een-goede-url-voor-een-webpagina' },
+      { label: 'Schrijf een duidelijke paginatitel en metabeschrijving', href: '/blog/hoe-schrijf-je-een-goede-paginatitel-en-metabeschrijving' },
+      { label: 'Maak een technisch correcte 404-pagina', href: '/blog/hoe-maak-je-een-goede-404-pagina' },
+    ],
+  },
+  {
     slug: 'hoe-test-je-de-snelheid-van-je-website',
     status: 'published',
     title: 'Hoe test je de snelheid van je website?',
