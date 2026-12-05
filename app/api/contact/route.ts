@@ -19,16 +19,17 @@ export async function POST(request: NextRequest) {
   if (parsed.data.website) return Response.json({ ok: true })
 
   try {
-    await getResend().emails.send({
+    const { data, error } = await getResend().emails.send({
       from: process.env.RESEND_FROM ?? 'Landingsite.nl <noreply@landingsite.nl>',
       to: contactRecipient(),
       replyTo: parsed.data.email,
       subject: `Websitevraag van ${parsed.data.naam}`,
       html: `<div style="font-family:Arial,sans-serif;line-height:1.6;color:#0b2019;max-width:620px;margin:auto;padding:32px"><p style="color:#245cff;font-weight:800">Nieuwe vraag via Landingsite.nl</p><h1 style="font-size:26px">${escapeHtml(parsed.data.naam)}</h1><p><strong>E-mail:</strong> ${escapeHtml(parsed.data.email)}</p><h2 style="font-size:18px">Vraag</h2><p style="white-space:pre-wrap">${escapeHtml(parsed.data.bericht)}</p></div>`,
     }, { idempotencyKey: `contact-${parsed.data.requestId}` })
-    return Response.json({ ok: true })
-  } catch (error) {
-    console.error('Contactbericht verzenden mislukt', error)
+    if (error || !data?.id) throw new Error('Mail niet bevestigd')
+    return Response.json({ ok: true, accepted: true })
+  } catch {
+    console.error('Contactbericht verzenden mislukt')
     return Response.json({ error: 'Verzenden mislukt. Probeer het over enkele minuten opnieuw.' }, { status: 500 })
   }
 }

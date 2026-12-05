@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { useParams, useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import { CircleCheck, Mail, MessageCircle } from 'lucide-react'
-import { trackMarketingEvent } from '@/lib/analytics'
+import { trackConfirmedCheckout, trackMarketingEvent } from '@/lib/analytics'
 import { BUSINESS } from '@/lib/business'
 import type { Pakket } from '@/lib/supabase'
 
@@ -80,7 +80,7 @@ function OrderIntake({ session_id }: { session_id: string }) {
         if (data.order.status !== 'paid') throw new Error('Deze order vraagt aandacht. Gebruik het contactformulier en vermeld je betaalreferentie.')
         setPakket(data.order.pakket as Pakket)
         setAuthorized(true)
-        trackMarketingEvent('checkout_complete', { package: data.order.pakket as string })
+        trackConfirmedCheckout(data.order.id, data.order.pakket)
         trackMarketingEvent('intake_start', { package: data.order.pakket as string })
         setLoading(false)
       } catch (caught) {

@@ -35,14 +35,15 @@ declare global {
 
 export function trackMarketingEvent(event: MarketingEvent, properties: Record<string, string> = {}) {
   if (typeof window === 'undefined') return
-  const query = new URLSearchParams(window.location.search)
+  const privateRoute = /^\/(intake|genereren|beheer)(?:\/|$)/.exec(window.location.pathname)
+  const query = new URLSearchParams(privateRoute ? '' : window.location.search)
   const allowedPropertyKeys = new Set(['location', 'project', 'package', 'section', 'form', 'question_index', 'platform', 'slug'])
   const safeProperties = Object.fromEntries(
     Object.entries(properties).filter(([key, value]) => allowedPropertyKeys.has(key) && value.length <= 100),
   )
   const payload = {
     event,
-    page_path: window.location.pathname,
+    page_path: privateRoute ? '/' + privateRoute[1] : window.location.pathname,
     device_category: window.matchMedia('(max-width: 767px)').matches ? 'mobile' : window.matchMedia('(max-width: 1023px)').matches ? 'tablet' : 'desktop',
     utm_source: query.get('utm_source') ?? undefined,
     utm_medium: query.get('utm_medium') ?? undefined,
@@ -58,4 +59,14 @@ export function trackMarketingEvent(event: MarketingEvent, properties: Record<st
     window.dataLayer?.push(payload)
   }
   window.dispatchEvent(new CustomEvent('landingsite:analytics', { detail: payload }))
+}
+
+// Keep a refresh of the paid intake from counting as a second purchase in the same tab.
+export function trackConfirmedCheckout(orderId: string, packageId: string) {
+  const key = 'checkout-counted:' + orderId
+  try {
+    if (window.sessionStorage.getItem(key)) return
+    window.sessionStorage.setItem(key, '1')
+  } catch { return } // A verified server order remains the source of truth.
+  trackMarketingEvent('checkout_complete', { package: packageId })
 }

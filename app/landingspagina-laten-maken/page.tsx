@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { BrowserFrame } from '@/components/studio-site'
 import { FAQList } from '@/components/site-interactions'
-import { PackageStrip, PageProvenance, SeoPage, StartCta } from '@/components/seo-page'
+import { PackageStrip, PageProvenance, SeoPage, ServiceActions, StartCta } from '@/components/seo-page'
 import { commercialConfig, euro, packageFirstPayment, websiteOffer } from '@/config/commercial'
 import { seoPage } from '@/content/seo-pages'
 import { portfolioProjects } from '@/data/portfolio'
@@ -32,10 +32,11 @@ export default function LandingPageServicePage() {
     <SeoPage breadcrumbs={[{ label: 'Landingspagina laten maken', href: content.slug }]} schema={schema}>
       <header className="seo-hero seo-hero--landing">
         <div className="studio-shell seo-hero__grid">
-          <div><p className="overline">Eén pagina · één hoofdactie</p><h1>{content.h1}</h1><p className="seo-hero__intro">Adverteer je voor één dienst? Stuur bezoekers dan naar die dienst, niet naar je algemene homepage. Ik bouw een pagina waarop je klant je aanbod bekijkt en meteen een offerte of kennismaking kan aanvragen.</p></div>
+          <div><p className="overline">Voor één dienst of campagne</p><h1>{content.h1}</h1><p className="seo-hero__intro">Wil je dat iemand een offerte aanvraagt of een afspraak maakt? Ik bouw één pagina voor dat aanbod, met je werk en een kort formulier. Je betaalt {euro(commercialConfig.management.monthlyPrice)} per maand inclusief btw, hosting en beheer.</p>
+            <ServiceActions href="#aanvraagvoorbeeld">Bekijk een offerteformulier in de praktijk</ServiceActions></div>
           <dl className="seo-hero__facts"><div><dt>Bouw</dt><dd>Inbegrepen</dd></div><div><dt>Eerste betaling</dt><dd>{euro(packageFirstPayment(websiteOffer.packageId))} incl. btw</dd></div><div><dt>Daarna</dt><dd>{euro(commercialConfig.management.monthlyPrice)} p/m incl. btw</dd></div></dl>
         </div>
-        <div className="studio-shell"><StartCta compact /><PageProvenance updatedAt={content.updatedAt} /></div>
+        <div className="studio-shell"><PageProvenance updatedAt={content.updatedAt} /></div>
       </header>
 
       <section className="seo-section seo-light">
@@ -60,7 +61,7 @@ export default function LandingPageServicePage() {
 
       <section className="seo-section seo-light">
         <div className="studio-shell seo-section__split">
-          <div><p className="overline">Echt project</p><h2>Van modelkeuze naar offerte.</h2><p>Op {example.name} neemt het offerteformulier de modelkeuze van de bezoeker mee. Die hoeft dus niet opnieuw uit te leggen welk zwembad hij bedoelt. Ook op een landingspagina hoort de volgende stap aan te sluiten op wat je net hebt bekeken.</p><p><Link href={`/werk#${example.slug}`} data-analytics-event="case_view" data-analytics-project={example.slug}>Bekijk de uitgewerkte case</Link></p></div>
+          <div><p className="overline">Echt project</p><h2 id="aanvraagvoorbeeld">Van modelkeuze naar offerte.</h2><p>Op {example.name} neemt het offerteformulier de modelkeuze van de bezoeker mee. Die hoeft dus niet opnieuw uit te leggen welk zwembad hij bedoelt. Ook op een landingspagina hoort de volgende stap aan te sluiten op wat je net hebt bekeken.</p><p><Link href={`/werk#${example.slug}`} data-analytics-event="case_view" data-analytics-project={example.slug}>Bekijk de uitgewerkte case</Link></p></div>
           <BrowserFrame project={example} />
         </div>
       </section>

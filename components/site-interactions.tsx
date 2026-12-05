@@ -91,8 +91,14 @@ export function AnalyticsLayer() {
     function trackClick(click: MouseEvent) {
       const element = (click.target as Element | null)?.closest<HTMLElement>('[data-analytics-event]')
       if (!element) return
-      const { analyticsEvent, ...properties } = element.dataset
-      if (analyticsEvent) trackMarketingEvent(analyticsEvent as MarketingEvent, properties as Record<string, string>)
+      const { analyticsEvent, analyticsLocation, analyticsProject, analyticsPackage, analyticsPlatform, analyticsSlug } = element.dataset
+      if (analyticsEvent) trackMarketingEvent(analyticsEvent as MarketingEvent, {
+        ...(analyticsLocation && { location: analyticsLocation }),
+        ...(analyticsProject && { project: analyticsProject }),
+        ...(analyticsPackage && { package: analyticsPackage }),
+        ...(analyticsPlatform && { platform: analyticsPlatform }),
+        ...(analyticsSlug && { slug: analyticsSlug }),
+      })
     }
 
     document.addEventListener('click', trackClick)
@@ -207,7 +213,7 @@ export function ContactForm() {
       setForm(emptyContact)
       requestId.current = crypto.randomUUID()
       setStatus('success')
-      trackMarketingEvent('question_form_submit', { form: 'short_question' })
+      if (data.accepted === true) trackMarketingEvent('question_form_submit', { form: 'short_question' })
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : 'Verzenden is niet gelukt.')
       setStatus('error')

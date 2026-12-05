@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { BrowserFrame, MobileProjectFrame } from '@/components/studio-site'
-import { PackageStrip, PageProvenance, SeoPage, StartCta } from '@/components/seo-page'
+import { PackageStrip, PageProvenance, SeoPage, ServiceActions, StartCta } from '@/components/seo-page'
 import { commercialConfig, euro } from '@/config/commercial'
 import { seoPage } from '@/content/seo-pages'
 import { portfolioProjects } from '@/data/portfolio'
@@ -17,10 +17,11 @@ export default function WebsiteForSoleTraderPage() {
     <SeoPage breadcrumbs={[{ label: 'Website laten maken voor zzp', href: content.slug }]} schema={schema}>
       <header className="seo-hero">
         <div className="studio-shell seo-hero__grid">
-          <div><p className="overline">Voor zelfstandigen en kleine dienstverleners</p><h1>{content.h1}</h1><p className="seo-hero__intro">Krijg je vaak dezelfde vragen voordat iemand je inhuurt? Ik bouw een website waarop je laat zien welk werk je doet, voor wie en hoe iemand een afspraak maakt. Jij levert je verhaal en foto’s aan; ik regel de bouw en het beheer.</p></div>
+          <div><p className="overline">Voor zelfstandigen en kleine dienstverleners</p><h1>{content.h1}</h1><p className="seo-hero__intro">Jij vertelt welk werk je wilt aannemen en waar je werkt. Ik maak een website met je diensten, voorbeelden en een plek om een afspraak te vragen. Voor {euro(commercialConfig.management.monthlyPrice)} per maand inclusief btw regel ik ook de hosting en het onderhoud.</p>
+            <ServiceActions href="#zzp-voorbeeld">Bekijk de website van een zelfstandige</ServiceActions></div>
           <dl className="seo-hero__facts"><div><dt>Starten</dt><dd>Eerste maand veilig betalen</dd></div><div><dt>Aanleveren</dt><dd>Online intake na betaling</dd></div><div><dt>Eerste versie</dt><dd>Binnen 48 uur na betaling en complete intake</dd></div></dl>
         </div>
-        <div className="studio-shell"><StartCta compact /><PageProvenance updatedAt={content.updatedAt} /></div>
+        <div className="studio-shell"><PageProvenance updatedAt={content.updatedAt} /></div>
       </header>
 
       <section className="seo-section seo-light">
@@ -41,7 +42,7 @@ export default function WebsiteForSoleTraderPage() {
 
       <section className="seo-section seo-light">
         <div className="studio-shell seo-section__split">
-          <div><p className="overline">Vergelijkbaar project</p><h2>{example.name}</h2><p>{example.description}</p><p>Opgeleverd: {example.result}</p><p><Link href={`/werk#${example.slug}`} data-analytics-event="case_view" data-analytics-project={example.slug}>Bekijk alle projectdetails</Link></p></div>
+          <div><p className="overline">Vergelijkbaar project</p><h2 id="zzp-voorbeeld">{example.name}</h2><p>{example.description}</p><p>Opgeleverd: {example.result}</p><p><Link href={`/werk#${example.slug}`} data-analytics-event="case_view" data-analytics-project={example.slug}>Bekijk alle projectdetails</Link></p></div>
           <div className="work-detail__media"><BrowserFrame project={example} /><MobileProjectFrame project={example} /></div>
         </div>
       </section>

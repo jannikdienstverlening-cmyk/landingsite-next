@@ -34,6 +34,13 @@ export function PageProvenance({ updatedAt }: { updatedAt: string }) {
   return <p className="seo-provenance">Inhoud gecontroleerd door Jannik · laatst inhoudelijk bijgewerkt <time dateTime={updatedAt}>{new Intl.DateTimeFormat('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(`${updatedAt}T12:00:00+02:00`))}</time></p>
 }
 
+export function ServiceActions({ href, children }: { href: string; children: ReactNode }) {
+  return <div className="seo-service-actions">
+    <Link className="button button--primary" href={websiteOffer.ctaHref} data-analytics-event="hero_start_click" data-analytics-location="seo_service_intro">Start mijn website</Link>
+    <Link href={href}>{children}</Link>
+  </div>
+}
+
 export function StartCta({ compact = false }: { compact?: boolean }) {
   return (
     <div className={`seo-start-cta${compact ? ' seo-start-cta--compact' : ''}`}>

@@ -49,6 +49,8 @@
 .seo-light .seo-start-cta { border-color: var(--studio-line-light); }
 .seo-light .seo-start-cta span { color: #555b61; }
 .seo-start-cta--compact { margin-top: 48px; }
+.seo-service-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 22px; margin-top: 20px; }
+.seo-service-actions > a { display: inline-flex; align-items: center; min-height: 46px; }
 .seo-page .section-link a { color: #8fb3ff; }
 .seo-page .seo-light .section-link a { color: var(--studio-blue-dark); }
 .seo-faq-list { max-width: 920px; border-top: 1px solid var(--studio-line-dark); }

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { PageProvenance, SeoPage, StartCta } from '@/components/seo-page'
+import { PageProvenance, SeoPage, ServiceActions, StartCta } from '@/components/seo-page'
 import { amountExcludingVat, commercialConfig, euro, packageFirstPayment, websiteOffer, vatFor } from '@/config/commercial'
 import { seoPage } from '@/content/seo-pages'
 import { breadcrumbSchema, seoMetadata, serviceSchema } from '@/lib/seo'
@@ -15,10 +15,11 @@ export default function WebsiteCostsPage() {
     <SeoPage breadcrumbs={[{ label: 'Kosten website laten maken', href: content.slug }]} schema={schema}>
       <header className="seo-hero">
         <div className="studio-shell seo-hero__grid">
-          <div><p className="overline">Eén maandbedrag</p><h1>{content.h1}</h1><p className="seo-hero__intro">Je betaalt {euro(commercialConfig.management.monthlyPrice)} per maand inclusief btw. De bouw, hosting en het beheer zijn inbegrepen. Bij de start betaal je alleen de eerste maand. Er zijn geen eenmalige bouwkosten.</p></div>
+          <div><p className="overline">Eén maandbedrag</p><h1>{content.h1}</h1><p className="seo-hero__intro">Je betaalt {euro(commercialConfig.management.monthlyPrice)} per maand inclusief btw. De bouw, hosting en het beheer zijn inbegrepen. Bij de start betaal je alleen de eerste maand. Er zijn geen eenmalige bouwkosten.</p>
+            <ServiceActions href="/#contact">Vraag of jouw wensen erbij passen</ServiceActions></div>
           <dl className="seo-hero__facts"><div><dt>Bouw</dt><dd>Inbegrepen</dd></div><div><dt>Website en beheer</dt><dd>{euro(commercialConfig.management.monthlyPrice)} per maand</dd></div><div><dt>Opzegging</dt><dd>Per einde van de betaalperiode</dd></div></dl>
         </div>
-        <div className="studio-shell"><StartCta compact /><PageProvenance updatedAt={content.updatedAt} /></div>
+        <div className="studio-shell"><PageProvenance updatedAt={content.updatedAt} /></div>
       </header>
 
       <section className="seo-section seo-light" data-analytics-view="pricing_view">
@@ -30,7 +31,8 @@ export default function WebsiteCostsPage() {
       <section className="seo-section">
         <div className="studio-shell seo-section__split">
           <div className="seo-section__intro"><p className="overline">Offertes vergelijken</p><h2>Wat zit er in de prijs?</h2><p>Vergelijk niet alleen de bouwprijs. Tel bij een eenmalige offerte ook de hosting, het onderhoud en de kosten van latere wijzigingen op. Bij ons zitten bouw en beheer in één maandbedrag.</p></div>
-          <div className="seo-editorial-list"><article><h3>{websiteOffer.name}</h3><p>Maximaal {websiteOffer.pages} kernpagina’s, teksten op basis van de intake, een contactformulier en {websiteOffer.correctionRounds} gebundelde aanpassingsrondes.</p></article></div>
+          <div className="seo-editorial-list"><article><h3>{websiteOffer.name}</h3><p>Maximaal {websiteOffer.pages} kernpagina’s, teksten op basis van de intake, een contactformulier en {websiteOffer.correctionRounds} gebundelde aanpassingsrondes.</p></article>
+            <article><h3>Vergelijk ook het tweede jaar</h3><p>Blijf je nog een jaar, dan betaal je opnieuw twaalf maandbedragen. Leg je een eenmalige offerte ernaast? Tel dan bij de bouwprijs ook twee jaar hosting, onderhoud en de wijzigingen die je verwacht op. Kijk wie daarna de code en het ontwerp mag gebruiken.</p></article></div>
         </div>
       </section>
 
