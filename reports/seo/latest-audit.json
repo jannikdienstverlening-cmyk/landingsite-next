@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T08:06:22.927Z",
+  "generatedAt": "2026-12-11T10:49:44.107Z",
   "indexableRoutes": [
     {
       "slug": "/",
@@ -54,6 +54,12 @@
       "title": "Privacybeleid voor klanten en bezoekers | Landingsite.nl",
       "primaryKeyword": "privacybeleid Landingsite.nl",
       "canonical": "https://www.landingsite.nl/privacybeleid"
+    },
+    {
+      "slug": "/blog/hoe-controleer-je-een-website-op-gebroken-links",
+      "title": "Hoe controleer je een website op gebroken links? | Landingsite.nl",
+      "primaryKeyword": "website controleren op gebroken links",
+      "canonical": "https://www.landingsite.nl/blog/hoe-controleer-je-een-website-op-gebroken-links"
     },
     {
       "slug": "/blog/hoe-controleer-je-of-een-webpagina-indexeerbaar-is",

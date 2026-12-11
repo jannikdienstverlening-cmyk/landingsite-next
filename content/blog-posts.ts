@@ -30,6 +30,98 @@ const baseUrl = 'https://www.landingsite.nl'
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: 'hoe-controleer-je-een-website-op-gebroken-links',
+    status: 'published',
+    title: 'Hoe controleer je een website op gebroken links?',
+    description: 'Spoor gebroken interne en externe links op, beoordeel foutcodes en redirects en herstel iedere link naar de juiste bestemming.',
+    excerpt: 'Een link kan naar een verwijderde pagina, een verkeerd adres of een verouderde omleiding wijzen. Met deze vaste controle vind je zulke problemen en kies je per link een passende oplossing.',
+    category: 'Websitebeheer',
+    primaryKeyword: 'website controleren op gebroken links',
+    secondaryKeywords: ['gebroken links vinden', 'dode links controleren', 'links op website testen'],
+    searchIntent: 'Zelf gebroken interne en externe links op een zakelijke website opsporen en herstellen',
+    publishedAt: '2026-12-11',
+    updatedAt: '2026-12-11',
+    author: 'Jannik',
+    reviewer: 'Jannik',
+    readingTime: '6 minuten',
+    sources: [
+      'https://www.w3.org/developers/tools/',
+      'https://github.com/w3c/link-checker/blob/main/docs/checklink.html',
+      'https://developers.google.com/search/docs/crawling-indexing/links-crawlable',
+      'https://developers.google.com/search/docs/crawling-indexing/troubleshoot-crawling-errors',
+      'https://www.rfc-editor.org/rfc/rfc9110.html',
+    ],
+    sections: [
+      {
+        heading: 'Begin met de pagina’s die bezoekers echt gebruiken',
+        paragraphs: [
+          'Controleer eerst de homepage, navigatie, footer en de pagina’s waarop iemand een dienst bekijkt, een voorbeeld opent of contact opneemt. Een volledige scan is nuttig, maar deze vaste route laat snel zien of een belangrijke vervolgstap is onderbroken.',
+          'Neem gewone tekstlinks, knoppen die naar een andere URL gaan, logo’s, downloadlinks en links in kaarten mee. Open ook het mobiele menu. Daar kan een andere set links staan dan op desktop.',
+        ],
+        bullets: [
+          'Interne links naar pagina’s, bestanden en onderdelen op je eigen domein',
+          'Externe links naar bronnen, partners en sociale profielen',
+          'Links met een fragment, zoals /diensten#werkwijze',
+          'E-mail- en telefoonlinks die een toepassing moeten openen',
+        ],
+      },
+      {
+        heading: 'Laat een linkchecker de eerste inventarisatie maken',
+        paragraphs: [
+          'Gebruik een linkchecker die vanaf een openbare URL de links in de HTML verzamelt. De W3C Link Checker kan links en fragmenten controleren, waarschuwt voor HTTP-omleidingen en kan een deel van een website recursief nalopen. Bewaar het rapport met de controledatum, de pagina waarop de link staat en de gevonden bestemming.',
+          'Behandel het rapport als een werklijst, niet als het eindoordeel. Een externe website kan geautomatiseerde verzoeken blokkeren, tijdelijk niet reageren of een login vereisen terwijl de link voor een gewone bezoeker wel werkt. Open verdachte externe links daarom ook zelf in een privévenster.',
+        ],
+      },
+      {
+        heading: 'Lees de statuscode voordat je iets aanpast',
+        paragraphs: [
+          'Een statuscode beschrijft het resultaat van een HTTP-verzoek. Een 2xx-code betekent dat het verzoek succesvol is verwerkt. Een 3xx-code vraagt om een vervolgstap naar een andere URL. Een 4xx-code wijst op een probleem aan de kant van het verzoek of de gevraagde bron; bij 5xx kon de server een geldig verzoek niet afhandelen.',
+          'Een 404 betekent volgens de HTTP-standaard dat de server geen huidige weergave van de gevraagde bron heeft gevonden of niet wil bekendmaken dat die bestaat. Een 410 geeft specifieker aan dat de bron waarschijnlijk blijvend verdwenen is. Controleer bij een onverwachte fout eerst op een typefout, verkeerd hoofdlettergebruik, ontbrekend pad of onjuist fragment.',
+        ],
+      },
+      {
+        heading: 'Werk interne links direct bij naar de eindbestemming',
+        paragraphs: [
+          'Komt een interne link via één of meer redirects uiteindelijk op de juiste pagina uit, vervang de link dan door de huidige voorkeurs-URL. De bezoeker hoeft dan geen onnodige omweg te volgen en je houdt de verwijzingen op de site eenduidig.',
+          'Is de oude pagina verplaatst, laat dan daarnaast een permanente redirect naar de inhoudelijk passende vervanger staan. HTTP 301 en 308 geven een permanente verhuizing aan. Gebruik geen redirect naar de homepage alleen omdat er geen echte vervanger is. Google adviseert bij verwijderde inhoud zonder vergelijkbare vervanging een 404- of 410-status in plaats van een omleiding naar een niet-relevante pagina.',
+        ],
+      },
+      {
+        heading: 'Kies per gebroken link een inhoudelijke oplossing',
+        paragraphs: [
+          'Vervang een fout adres door de juiste URL wanneer dezelfde bron nog bestaat. Is een externe bron verhuisd, zoek dan op de officiële website naar de nieuwe pagina en controleer of die dezelfde bewering ondersteunt. Verwijder de link wanneer hij niet meer nodig is of wanneer er geen betrouwbare vervanger bestaat; laat de omliggende zin daarna nog steeds logisch lezen.',
+          'Maak een verdwenen interne pagina alleen opnieuw als de inhoud nog een eigen doel heeft. Een lege vervangingspagina of een algemene doorverwijzing helpt de bezoeker niet. Is er wel een gelijkwaardige nieuwe pagina, pas dan zowel de link als de permanente redirect aan.',
+        ],
+      },
+      {
+        heading: 'Controleer linktekst en technische opmaak mee',
+        paragraphs: [
+          'Google kan een gewone HTML-link doorgaans crawlen wanneer die als een a-element met een href is opgebouwd. Controleer daarom niet alleen of de bestemming werkt, maar ook of de link werkelijk als link is gemarkeerd en zonder uitsluitend een scripthandeling bereikbaar is.',
+          'Lees de zichtbare linktekst los van de alinea. Teksten als “bekijk de werkwijze” of “download de prijslijst” maken duidelijker wat er volgt dan meerdere links met alleen “klik hier”. Verandert de bestemming, werk dan ook verouderde linktekst en omliggende uitleg bij.',
+        ],
+      },
+      {
+        heading: 'Herhaal de controle na wijzigingen',
+        paragraphs: [
+          'Voer na het herstel dezelfde scan opnieuw uit en loop de belangrijkste route handmatig na op mobiel en desktop. Open iedere primaire knop, gebruik het menu en controleer downloads en formulierlinks. Zo zie je ook problemen die een automatische checker niet als gewone URL herkent.',
+          'Plan daarna een nieuwe controle na een verhuizing, wijziging van navigatie of grote inhoudsronde. Externe bestemmingen kunnen zonder aanpassing aan jouw website veranderen. Met een bewaard rapport zie je welke fout nieuw is en welke link al eerder bewust is beoordeeld.',
+        ],
+        bullets: [
+          'Geen onverwachte 404-, 410- of 5xx-uitkomst op belangrijke links',
+          'Interne links wijzen rechtstreeks naar de actuele voorkeurs-URL',
+          'Permanente redirects hebben een inhoudelijk passende eindpagina',
+          'Fragmentlinks komen uit bij een bestaand onderdeel van de pagina',
+          'Linktekst beschrijft de bestemming of handeling',
+        ],
+      },
+    ],
+    relatedLinks: [
+      { label: 'Maak een duidelijke en correcte 404-pagina', href: '/blog/hoe-maak-je-een-goede-404-pagina' },
+      { label: 'Kies een duidelijke, stabiele URL', href: '/blog/hoe-kies-je-een-goede-url-voor-een-webpagina' },
+      { label: 'Schrijf duidelijke link- en knopteksten', href: '/blog/hoe-schrijf-je-duidelijke-link-en-knopteksten' },
+    ],
+  },
+  {
     slug: 'hoe-controleer-je-of-een-webpagina-indexeerbaar-is',
     status: 'published',
     title: 'Hoe controleer je of een webpagina indexeerbaar is?',
