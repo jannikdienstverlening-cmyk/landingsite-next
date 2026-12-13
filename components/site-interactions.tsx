@@ -71,8 +71,14 @@ export function MobileNavigation() {
 
 export function AnalyticsLayer() {
   useEffect(() => {
-    if (/google\.|bing\.|duckduckgo\.|ecosia\./i.test(document.referrer)) {
-      trackMarketingEvent('organic_landing', { location: window.location.pathname })
+    const source = document.referrer && new URL(document.referrer).hostname
+    const params = new URLSearchParams(window.location.search)
+    if (source && source !== window.location.hostname && !params.has('gclid') && !params.has('msclkid') && !/^(cpc|ppc|paid)/i.test(params.get('utm_medium') ?? '')) {
+      if (/^(www\.)?(google\.(nl|com|be|de|co\.uk)|bing\.com|duckduckgo\.com|ecosia\.org)$/.test(source)) {
+        trackMarketingEvent('organic_landing')
+      } else if (['chatgpt.com', 'chat.openai.com'].includes(source)) {
+        trackMarketingEvent('ai_referral', { platform: 'chatgpt' })
+      }
     }
     const seen = new Set<string>()
     const observer = new IntersectionObserver((entries) => {

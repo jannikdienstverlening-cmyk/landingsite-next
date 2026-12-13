@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { randomUUID } from 'node:crypto'
 import test, { beforeEach } from 'node:test'
 import { NextRequest } from 'next/server'
+import { GET as readOrder } from '../../app/api/order/route'
 import { POST as checkout } from '../../app/api/stripe/checkout/route'
 import { POST as webhook } from '../../app/api/stripe/webhook/route'
 import { GET as health } from '../../app/api/admin/stripe-health/route'
@@ -28,6 +29,34 @@ process.env.ADMIN_EMAIL = 'admin@example.com'
 beforeEach(context => {
   assert.ok('mock' in context)
   context.mock.method(getStripe().tax.registrations, 'list', async () => ({ data: [{ country: 'NL' }] }) as never)
+})
+
+test('alleen een betaalde combinatie met bevestigd abonnement is een eerste betaling', async context => {
+  const session = 'cs_test_checkout'
+  const order = {
+    id: 'local', pakket: 'pro', status: 'paid', management_started_at: '2026-01-01',
+    management_checkout_session_id: session, management_subscription_id: 'sub_mock',
+  }
+  let data = order
+  context.mock.method(getSupabase(), 'from', () => ({
+    select() { return this },
+    eq(column: string, value: string) {
+      assert.equal(column, 'stripe_session_id')
+      assert.equal(value, session)
+      return this
+    },
+    maybeSingle: async () => ({ data, error: null }),
+  }) as never)
+  for (const candidate of [
+    order, { ...order, status: 'pending' }, { ...order, management_started_at: '' },
+    { ...order, management_checkout_session_id: 'cs_test_separate' }, { ...order, management_subscription_id: '' },
+  ]) {
+    data = candidate
+    const response = await readOrder(new NextRequest('https://www.landingsite.nl/api/order?session_id=' + session))
+    assert.deepEqual(await response.json(), {
+      order: { id: order.id, pakket: order.pakket, status: candidate.status, firstSubscriptionPayment: candidate === order },
+    })
+  }
 })
 
 function request(body: unknown, origin = 'https://www.landingsite.nl') {
@@ -145,6 +174,11 @@ test('unpaid completion cannot unlock intake and duplicate events are not reproc
   assert.equal((await webhook(signedEvent())).status, 200)
   const second = await webhook(signedEvent())
   assert.deepEqual(await second.json(), { received: true, duplicate: true })
+  for (const payment_status of ['no_payment_required', 'paid']) {
+    state = null
+    const empty = { id: 'cs_test_empty', payment_status, amount_total: 0, metadata: { checkout_type: 'combined' } }
+    assert.equal((await webhook(signedEvent('checkout.session.completed', true, empty))).status, 200)
+  }
   assert.ok(tables.every(table => table === 'stripe_webhook_events'))
 })
 

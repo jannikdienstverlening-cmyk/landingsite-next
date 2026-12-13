@@ -17,11 +17,17 @@ export type SaleSource = {
   referral_attribution_id: string | null
 }
 
+export function isSubscriptionCheckout(session: string, managementSession: string | null) {
+  return Boolean(session) && session === managementSession
+}
+
 export function countSales(sales: SaleSource[], referrals: Map<string, string>, allowedPaths: Set<string>) {
   const counts = new Map<string, number>()
+  const counted = new Set<string>()
   // Historical orders have separate build and management checkouts.
   for (const sale of sales) {
-    if (!sale.stripe_session_id || sale.stripe_session_id !== sale.management_checkout_session_id) continue
+    if (!isSubscriptionCheckout(sale.stripe_session_id, sale.management_checkout_session_id) || counted.has(sale.stripe_session_id)) continue
+    counted.add(sale.stripe_session_id)
     const path = referrals.get(sale.referral_attribution_id ?? '')?.split(/[?#]/, 1)[0]
     const key = path && allowedPaths.has(path) ? path : 'Onbekend'
     counts.set(key, (counts.get(key) ?? 0) + 1)

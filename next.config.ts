@@ -45,6 +45,9 @@ const nextConfig: NextConfig = {
     return [{
       source: '/:path*',
       headers: [
+        ...(process.env.VERCEL_ENV === 'preview' || process.env.NODE_ENV === 'development'
+          ? [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }]
+          : []),
         { key: 'Content-Security-Policy', value: csp },
         { key: 'X-Content-Type-Options', value: 'nosniff' },
         { key: 'X-Frame-Options', value: 'DENY' },

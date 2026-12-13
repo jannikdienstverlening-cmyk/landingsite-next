@@ -1,52 +1,88 @@
 import type { Metadata } from 'next'
+import Image from 'next/image'
 import Link from 'next/link'
-import { PageProvenance, SeoPage, ServiceActions, StartCta } from '@/components/seo-page'
-import { amountExcludingVat, commercialConfig, euro, packageFirstPayment, websiteOffer, vatFor } from '@/config/commercial'
+import { ArrowDown, ArrowUpRight } from 'lucide-react'
+import { PageProvenance, SeoPage } from '@/components/seo-page'
+import { QuoteComparison } from '@/components/quote-comparison'
+import { amountExcludingVat, commercialConfig, euro, vatFor, websiteBuyoutRates, websiteOffer } from '@/config/commercial'
 import { seoPage } from '@/content/seo-pages'
+import { portfolioProjects } from '@/data/portfolio'
 import { breadcrumbSchema, seoMetadata, serviceSchema } from '@/lib/seo'
+import './costs.css'
 
 const content = seoPage('/kosten-website-laten-maken')
 export const metadata: Metadata = seoMetadata(content)
-const entries = [[websiteOffer.packageId, websiteOffer]] as const
+const project = portfolioProjects.find(item => item.slug === 'jhszwembaden')
+const { monthlyPrice, includedChangeMinutes } = commercialConfig.management
 
 export default function WebsiteCostsPage() {
-  const schema = { '@graph': [breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Kosten website laten maken', path: content.slug }]), serviceSchema('Kosten van een website laten maken', content.description, content.slug)] }
+  const schema = { '@graph': [
+    breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Kosten website laten maken', path: content.slug }]),
+    serviceSchema('Websitebouw, hosting en beheer', content.description, content.slug),
+  ] }
   return (
     <SeoPage breadcrumbs={[{ label: 'Kosten website laten maken', href: content.slug }]} schema={schema}>
-      <header className="seo-hero">
-        <div className="studio-shell seo-hero__grid">
-          <div><p className="overline">Eén maandbedrag</p><h1>{content.h1}</h1><p className="seo-hero__intro">Je betaalt {euro(commercialConfig.management.monthlyPrice)} per maand inclusief btw. De bouw, hosting en het beheer zijn inbegrepen. Bij de start betaal je alleen de eerste maand. Er zijn geen eenmalige bouwkosten.</p>
-            <ServiceActions href="/#contact">Vraag of jouw wensen erbij passen</ServiceActions></div>
-          <dl className="seo-hero__facts"><div><dt>Bouw</dt><dd>Inbegrepen</dd></div><div><dt>Website en beheer</dt><dd>{euro(commercialConfig.management.monthlyPrice)} per maand</dd></div><div><dt>Opzegging</dt><dd>Per einde van de betaalperiode</dd></div></dl>
+      <header className="studio-shell cost-intro" data-analytics-view="pricing_view" id="maandprijs">
+        <div>
+          <h1>{content.h1}</h1>
+          <p className="cost-price"><strong>{euro(monthlyPrice)}</strong> per maand inclusief btw</p>
+          <p>Ik bouw je bedrijfswebsite met maximaal {websiteOffer.pages} pagina’s en regel de hosting en het onderhoud. Geen opstartkosten.</p>
+          <div className="cost-links">
+            <a className="button button--primary" href="#vergelijk">Vergelijk je offerte <ArrowDown size={18} aria-hidden="true" /></a>
+            <Link href={websiteOffer.ctaHref} data-analytics-event="hero_start_click" data-analytics-location="cost_intro">Start mijn website</Link>
+          </div>
+          <p className="cost-small">Vandaag betaal je de eerste maand. Daarna automatisch {euro(monthlyPrice)} per maand. Maandelijks opzegbaar.</p>
         </div>
-        <div className="studio-shell"><PageProvenance updatedAt={content.updatedAt} /></div>
+        {project && <figure className="cost-example">
+          <Image src={project.mobileImage} alt={project.mobileImageAlt} width={390} height={844} unoptimized preload />
+          <figcaption>
+            <span>Op mobiel</span>
+            <strong>{project.name}</strong>
+            <p>Een nieuw zwembad of onderhoud? De bezoeker kiest meteen waarvoor hij contact zoekt.</p>
+            <Link href={'/werk#' + project.slug} data-analytics-event="case_view" data-analytics-project={project.slug}>Bekijk dit project <ArrowUpRight size={16} aria-hidden="true" /></Link>
+          </figcaption>
+        </figure>}
       </header>
-
-      <section className="seo-section seo-light" data-analytics-view="pricing_view">
-        <div className="studio-shell"><div className="section-heading"><p className="overline">Even rekenen</p><h2>Wat kost je website over een jaar?</h2><p>Blijf je twaalf maanden, dan betaal je in totaal <strong>{euro(commercialConfig.management.monthlyPrice * 12)} inclusief btw</strong> voor de website en het beheer. Je betaalt niet vooruit voor een jaar: elke maand betaal je {euro(commercialConfig.management.monthlyPrice)} en je kunt maandelijks opzeggen.</p></div>
-          <div className="seo-price-table-wrap"><table className="seo-price-table"><caption className="sr-only">Eerste maandbetaling, inbegrepen btw en maandbedrag voor website en beheer</caption><thead><tr><th scope="col">Aanbod</th><th scope="col">Bouw</th><th scope="col">Eerste betaling incl. btw</th><th scope="col">Waarvan btw</th><th scope="col">Excl. btw</th><th scope="col">Daarna</th></tr></thead><tbody>{entries.map(([id, item]) => { const initial = packageFirstPayment(id); return <tr key={id}><th scope="row">{item.name}</th><td data-label="Bouw">Inbegrepen</td><td data-label="Eerste betaling incl. btw"><strong>{euro(initial)}</strong></td><td data-label="Waarvan btw">{euro(vatFor(initial), 2)}</td><td data-label="Excl. btw">{euro(amountExcludingVat(initial), 2)}</td><td data-label="Daarna">{euro(commercialConfig.management.monthlyPrice)} p/m incl. btw</td></tr> })}</tbody></table></div>
+      <QuoteComparison />
+      <section id="afspraken" className="studio-shell cost-scope">
+        <div>
+          <h2>Wat krijg je voor dat bedrag?</h2>
+          <p>De maandprijs bestaat uit {euro(amountExcludingVat(monthlyPrice), 2)} voor je website en {euro(vatFor(monthlyPrice), 2)} btw. Je betaalt niet apart voor de bouw.</p>
+          <Link href="/#contact">Vraag of jouw wensen erbij passen</Link>
+        </div>
+        <div>
+          <h3>Hoeveel werk zit erbij?</h3>
+          <p>Ik maak tot {websiteOffer.pages} pagina’s met teksten op basis van je intake en een contactformulier. Je kunt {websiteOffer.correctionRounds} keer gebundeld aanpassingen doorgeven. Daarna regel ik hosting, beveiliging, back-ups en formuliercontrole.</p>
+          <p>Voor kleine wijzigingen aan tekst en beeld heb je na oplevering {includedChangeMinutes} minuten per maand. Die tijd neem je niet mee naar de volgende maand.</p>
+          <h3>Wat betaal je apart?</h3>
+          <p>Controleer of je offerte ook domeinregistratie, foto’s en licenties dekt. Die zitten hier niet in. Voor extra pagina’s, functies, een webshop of een grote verhuizing spreken we eerst een aparte prijs af.</p>
         </div>
       </section>
-
-      <section className="seo-section">
-        <div className="studio-shell seo-section__split">
-          <div className="seo-section__intro"><p className="overline">Offertes vergelijken</p><h2>Wat zit er in de prijs?</h2><p>Vergelijk niet alleen de bouwprijs. Tel bij een eenmalige offerte ook de hosting, het onderhoud en de kosten van latere wijzigingen op. Bij ons zitten bouw en beheer in één maandbedrag.</p></div>
-          <div className="seo-editorial-list"><article><h3>{websiteOffer.name}</h3><p>Maximaal {websiteOffer.pages} kernpagina’s, teksten op basis van de intake, een contactformulier en {websiteOffer.correctionRounds} gebundelde aanpassingsrondes.</p></article>
-            <article><h3>Vergelijk ook het tweede jaar</h3><p>Blijf je nog een jaar, dan betaal je opnieuw twaalf maandbedragen. Leg je een eenmalige offerte ernaast? Tel dan bij de bouwprijs ook twee jaar hosting, onderhoud en de wijzigingen die je verwacht op. Kijk wie daarna de code en het ontwerp mag gebruiken.</p></article></div>
+      <section className="studio-shell cost-scope cost-rights">
+        <div>
+          <h2>Kun je de website meenemen?</h2>
+          <p>Je domein en je eigen teksten, foto’s en logo blijven van jou. Het ontwerp en de code gebruik je binnen het abonnement. Je kunt per einde van de betaalperiode stoppen zonder de site over te nemen.</p>
+          <p>Wil je toch verder met het ontwerp en de code? Dan leggen we de overname schriftelijk vast. De prijs hangt af van het aantal betaalde maanden.</p>
+        </div>
+        <div>
+          <h3>Overname na opzegging</h3>
+          <dl>{websiteBuyoutRates.map(rate => <div key={rate.fromPaidMonths}><dt>{rate.period}</dt><dd>{rate.priceLabel}</dd></div>)}</dl>
+          <p>Bedragen inclusief btw. <Link href="/algemene-voorwaarden#website-overname">Lees de afspraken over overname</Link>.</p>
         </div>
       </section>
-
-      <section className="seo-section seo-light">
-        <div className="studio-shell seo-decision">
-          <div><h2>In het maandbedrag</h2><ul>{commercialConfig.management.features.map((feature) => <li key={feature}>{feature}</li>)}</ul><p>Niet-gebruikte wijzigingstijd wordt niet meegenomen naar een volgende maand.</p></div>
-          <div><h2>Mogelijke extra kosten</h2><ul><li>Domeinregistratie wanneer je die nog niet zelf hebt</li><li>Betaalde externe software, lettertypen of beeldmateriaal na voorafgaand akkoord</li><li>Nieuwe pagina’s, functies, koppelingen of uitgebreide aanvullende copy</li><li>Webshops, ledenomgevingen, meertaligheid, fotografie en grote migraties</li></ul><p>Voor extra werk krijg je vooraf een aparte prijs. Wil je na opzegging ook de code en het ontwerp meenemen? Lees dan de <Link href="/algemene-voorwaarden#website-overname">afspraken over de optionele overname</Link>.</p></div>
+      <section className="cost-next">
+        <div className="studio-shell">
+          <div>
+            <h2>Je eerste maand</h2>
+            <p>Na betaling vertel je in de intake wat je doet en stuur je je logo en foto’s mee. Binnen {commercialConfig.firstVersion.hours} uur na betaling en een complete intake bekijk je de eerste werkende versie. Pas na jouw akkoord gaat de site online.</p>
+          </div>
+          <Link className="button button--primary" href={websiteOffer.ctaHref} data-analytics-event="package_select" data-analytics-location="cost_close" data-analytics-package={websiteOffer.packageId}>Start mijn website</Link>
         </div>
       </section>
-
-      <section className="seo-section">
-        <div className="studio-shell seo-section__split"><div><p className="overline">Zelf aanleveren</p><h2>Goede input voorkomt extra werk.</h2><p>Je intake bevat je aanbod, doelgroep, feitelijke bedrijfsinformatie, logo en beschikbare beelden. Materiaal moet door jou rechtmatig gebruikt mogen worden.</p></div><div className="seo-editorial-list"><article><h3>Je teksten</h3><p>Ik werk je teksten uit op basis van de intake voor maximaal {websiteOffer.pages} kernpagina’s. Je controleert de inhoud en geeft je aanpassingen gebundeld door.</p></article><article><h3>Je beelden</h3><p>Lever je logo en beschikbare foto’s aan. Fotografie en betaalde externe beelden zijn niet inbegrepen.</p></article></div></div>
-        <div className="studio-shell"><p className="section-link">Lees ook <Link href="/landingspagina-laten-maken">wat een landingspagina bevat</Link> en <Link href="/website-laten-maken-zzp">wat een zzp-website nodig heeft</Link>.</p><StartCta compact /></div>
-      </section>
+      <div className="studio-shell cost-notes">
+        <p>Lees ook wat er op <Link href="/landingspagina-laten-maken">een landingspagina</Link> of <Link href="/website-laten-maken-zzp">een website voor zzp’ers</Link> past.</p>
+        <PageProvenance updatedAt={content.updatedAt} />
+      </div>
     </SeoPage>
   )
 }

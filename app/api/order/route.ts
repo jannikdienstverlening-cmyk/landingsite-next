@@ -1,5 +1,6 @@
 import { NextRequest } from 'next/server'
 import { checkRateLimit, clientIp, rateLimitResponse } from '@/lib/rate-limit'
+import { isSubscriptionCheckout } from '@/lib/order-overview'
 import { getSupabase } from '@/lib/supabase'
 import { safePaymentError } from '@/lib/stripe'
 
@@ -14,7 +15,7 @@ export async function GET(req: NextRequest) {
 
   const { data, error } = await getSupabase()
     .from('orders')
-    .select('id, pakket, status')
+    .select('id, pakket, status, management_checkout_session_id, management_subscription_id, management_started_at')
     .eq('stripe_session_id', sessionId)
     .maybeSingle()
 
@@ -26,5 +27,8 @@ export async function GET(req: NextRequest) {
     return Response.json({ error: 'Order niet gevonden.' }, { status: 404 })
   }
 
-  return Response.json({ order: data })
+  const { id, pakket, status } = data
+  const firstSubscriptionPayment = status === 'paid' && Boolean(data.management_started_at && data.management_subscription_id)
+    && isSubscriptionCheckout(sessionId, data.management_checkout_session_id)
+  return Response.json({ order: { id, pakket, status, firstSubscriptionPayment } })
 }

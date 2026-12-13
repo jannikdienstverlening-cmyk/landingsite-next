@@ -1,0 +1,117 @@
+.cost-intro, .quote-grid, .cost-scope, .cost-next > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 7%;
+  align-items: center;
+}
+.cost-intro { padding-block: 36px 64px; }
+.studio--sales .cost-intro h1 { margin: 0; font-size: 58px; max-width: 17ch; }
+.cost-intro p, .quote p, .cost-scope p, .cost-next p, .cost-notes p {
+  margin: 14px 0 0;
+  color: var(--studio-muted);
+  font-size: 17px;
+  line-height: 1.6;
+  max-width: 58ch;
+}
+.cost-intro .cost-price { display: flex; align-items: baseline; gap: 12px; color: var(--studio-blue); font-weight: 600; }
+.cost-price strong { font: 500 44px/1.2 var(--font-calm-serif), Georgia, serif; }
+.cost-links { display: flex; align-items: center; gap: 14px 26px; flex-wrap: wrap; margin-top: 24px; }
+.cost-intro a:not(.button), .cost-scope a, .quote a:not(.button), .cost-notes a, .subscription-offer small a {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.cost-links a, .cost-scope > div:first-child a, .cost-example a { display: inline-flex; gap: 6px; align-items: center; min-height: 44px; }
+.cost-intro .cost-small, .quote .quote-note, .cost-notes p { font-size: 14px; }
+.cost-example {
+  margin: 0;
+  padding: 28px 8%;
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 46%) 1fr;
+  gap: 8%;
+  background: #dce8df;
+  border-bottom: 3px solid #90ab92;
+}
+.cost-example img { width: 100%; max-width: 210px; height: auto; border: 5px solid #172e28; border-radius: 22px; box-shadow: 0 12px 20px #173a2d21; }
+.cost-example span { display: block; font-size: 14px; color: #355d4c; }
+.cost-example strong { display: block; margin-top: 10px; font: 500 27px/1.2 var(--font-calm-serif), Georgia, serif; }
+.cost-example p, .cost-example a { font-size: 15px; color: #244538; margin-top: 12px; }
+.quote, .cost-scope, .cost-next { padding-block: 66px; }
+.quote { background: #e8eee7; }
+.quote-grid, .cost-scope { align-items: start; }
+.studio--sales :is(.quote,.cost-next,.cost-scope) h2 { font-size: 38px; margin: 0; }
+.quote form { margin-top: 24px; }
+.quote fieldset { display: flex; flex-wrap: wrap; gap: 0 22px; margin: 0; padding: 0; border: none; }
+.quote legend { font-weight: 600; }
+.quote fieldset label { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; cursor: pointer; }
+.quote input[type=radio] { margin: 0; width: 19px; height: 19px; accent-color: var(--studio-blue); }
+.quote-field { display: grid; grid-template-columns: 1fr minmax(110px,1.3fr) 128px; gap: 8px 12px; align-items: center; padding: 10px 0; border-top: 1px solid #bfcec1; }
+.quote-field > div { position: relative; }
+.quote-field > div span { position: absolute; top: 50%; left: 12px; transform: translateY(-50%); }
+.quote-field :is(input, select) { height: 48px; min-width: 0; width: 100%; padding: 0 8px; font: inherit; font-size: 16px; background: white; color: inherit; border: 1px solid #789181; border-radius: 4px; }
+.quote-field input { padding-left: 30px; font-variant-numeric: tabular-nums; }
+.quote-field > span { padding-left: 12px; }
+.quote-field small { grid-column: 1/-1; color: #942715; font-size: 15px; }
+.quote-field input[aria-invalid=true] { border-color: #942715; }
+.quote :is(input, select, button, .quote-result):focus-visible { outline: 3px solid #27624a; outline-offset: 3px; }
+.quote .button { margin-top: 18px; min-height: 50px; }
+.quote-result { background: #fff; padding: 36px; border-top: 3px solid var(--studio-blue); }
+.quote-total { padding-block: 18px; border-bottom: 1px solid #bfcec1; }
+.studio--sales .quote-total h3 { margin: 0 0 8px; font-size: 18px; }
+.quote-total dl, .cost-scope dl { margin: 0; }
+.quote-total dl div, .cost-scope dl div { display: flex; justify-content: space-between; gap: 6px 12px; flex-wrap: wrap; padding-block: 4px; }
+.quote-total dd, .cost-scope dd { font-variant-numeric: tabular-nums; font-weight: 600; margin: 0; }
+.quote-total p { margin-top: 6px; font-size: 16px; font-weight: 600; color: #235e44; }
+.cost-scope { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+.cost-scope h3 { font-size: 21px; margin: 0; }
+.cost-scope p + h3 { margin-top: 30px; }
+.cost-scope dl { margin-top: 15px; max-width: 460px; }
+.cost-scope dl div { padding: 8px 0; border-bottom: 1px solid #bfcec1; }
+.cost-scope a { margin-top: 12px; }
+.cost-next { background: #dae8df; }
+.cost-next > div { grid-template-columns: 1fr auto; }
+.cost-notes { padding-block: 18px 34px; }
+@media (max-width: 1040px) {
+  .cost-intro, .quote-grid, .cost-scope { gap: 30px; }
+  .studio--sales .cost-intro h1 { font-size: 44px; }
+  .cost-example { padding: 24px 16px; gap: 14px; }
+  .cost-example strong { font-size: 21px; }
+  .cost-example a { flex-wrap: wrap; }
+  .quote-field { grid-template-columns: minmax(0, 1fr) 128px; }
+  .quote-field label { grid-column: 1/-1; }
+  .quote-result { padding: 24px; }
+}
+@media (max-width: 820px) {
+  .cost-intro, .quote-grid, .cost-scope, .cost-next > div { grid-template-columns: minmax(0,1fr); gap: 24px; max-width: 600px; }
+  .cost-intro { padding-block: 14px 32px; }
+  .cost-example { grid-template-columns: 32% 1fr; gap: 24px; padding: 18px 24px; }
+  .cost-example img { border-width: 4px; border-radius: 16px; }
+  .cost-example p { margin-top: 6px; }
+  .cost-example a { margin-top: 4px; }
+  .quote, .cost-scope, .cost-next { padding-block: 36px; }
+  .cost-next a { justify-self: start; }
+}
+@media (max-width: 599px) {
+  .studio--sales .cost-intro h1 { font-size: 34px; }
+  .cost-price strong { font-size: 34px; }
+  .cost-intro p, .quote p, .cost-scope p, .cost-next p { font-size: 16px; margin-top: 10px; }
+  .cost-links { margin-top: 16px; gap: 0 12px; }
+  .cost-links a { font-size: 14px; }
+  .cost-links .button { padding: 12px; }
+  .cost-intro .cost-small, .cost-example :is(p,a) { font-size: 14px; }
+  .cost-example { grid-template-columns: 38% 1fr; gap: 16px; padding: 16px; }
+  .cost-example strong { margin-top: 5px; }
+  .cost-example a { gap: 4px; }
+  .studio--sales :is(.quote,.cost-next,.cost-scope) h2 { font-size: 29px; }
+  .quote-result { padding: 20px 16px; }
+  .quote-total dl div { font-size: 15px; }
+  .quote .button { width: 100%; }
+}
+.cost-scope.cost-rights { border-top: 1px solid #bfcec1; }
+.cost-rights dl { max-width: none; }
+@media (max-width: 380px) {
+  .studio--sales .cost-intro h1 { font-size: 30px; }
+  .cost-example { padding: 12px; }
+}

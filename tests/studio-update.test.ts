@@ -18,8 +18,9 @@ test('alleen een actieve, betaalde order zonder intake komt na 24 uur op de lijs
 test('overzicht telt gecombineerde orders en geeft alleen bekende openbare paden terug', () => {
   const order = { stripe_session_id: 'a', management_checkout_session_id: 'a', referral_attribution_id: 'r' }
   const sources = new Map([['r', '/werk?ref=hidden'], ['x', '/intake/private']])
-  const result = countSales([order, { ...order, management_checkout_session_id: 'b' },
-    { ...order, referral_attribution_id: null }, { ...order, referral_attribution_id: 'x' }], sources, new Set(['/werk']))
+  const result = countSales([order, order, { ...order, management_checkout_session_id: 'b' },
+    { ...order, stripe_session_id: 'c', management_checkout_session_id: 'c', referral_attribution_id: null },
+    { ...order, stripe_session_id: 'd', management_checkout_session_id: 'd', referral_attribution_id: 'x' }], sources, new Set(['/werk']))
   assert.deepEqual(result, [{ page: 'Onbekend', count: 2 }, { page: '/werk', count: 1 }])
 })
 

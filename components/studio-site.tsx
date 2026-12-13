@@ -179,7 +179,7 @@ export function Pricing() {
           <div><strong>€{commercialConfig.management.monthlyPrice}</strong><span>per maand, inclusief btw</span></div>
           <p>Websitebouw, hosting en beheer inbegrepen.<br />Geen eenmalige bouwkosten. Maandelijks opzegbaar.</p>
           <Link className="button button--primary" href={websiteOffer.ctaHref} data-analytics-event="package_select" data-analytics-package={websiteOffer.packageId}>Start mijn website</Link>
-          <small>Bij de start betaal je alleen de eerste maand.</small>
+          <small>Bij de start betaal je alleen de eerste maand. <Link href="/kosten-website-laten-maken#vergelijk">Vergelijk je eigen offerte</Link></small>
         </div>
         <dl className="website-offer__included">
           <div><dt>Jouw website</dt><dd>Tot {websiteOffer.pages} pagina’s, teksten vanuit je intake, een contactformulier en een SEO-basis. Ook goed leesbaar op mobiel.</dd></div>

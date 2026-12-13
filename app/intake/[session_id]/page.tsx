@@ -6,6 +6,7 @@ import { useParams, useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import { CircleCheck, Mail, MessageCircle } from 'lucide-react'
 import { trackConfirmedCheckout, trackMarketingEvent } from '@/lib/analytics'
+import { commercialConfig } from '@/config/commercial'
 import { BUSINESS } from '@/lib/business'
 import type { Pakket } from '@/lib/supabase'
 
@@ -39,6 +40,7 @@ function OrderIntake({ session_id }: { session_id: string }) {
   const [pakket, setPakket] = useState<Pakket>('starter')
   const [step, setStep] = useState(0)
   const [loading, setLoading] = useState(true)
+  const [subscription, setSubscription] = useState(false)
   const [authorized, setAuthorized] = useState(false)
   const [checkAttempt, setCheckAttempt] = useState(0)
   const [submitting, setSubmitting] = useState(false)
@@ -80,7 +82,8 @@ function OrderIntake({ session_id }: { session_id: string }) {
         if (data.order.status !== 'paid') throw new Error('Deze order vraagt aandacht. Gebruik het contactformulier en vermeld je betaalreferentie.')
         setPakket(data.order.pakket as Pakket)
         setAuthorized(true)
-        trackConfirmedCheckout(data.order.id, data.order.pakket)
+        setSubscription(data.order.firstSubscriptionPayment === true)
+        trackConfirmedCheckout(data.order.id, data.order.pakket, data.order.firstSubscriptionPayment === true)
         trackMarketingEvent('intake_start', { package: data.order.pakket as string })
         setLoading(false)
       } catch (caught) {
@@ -175,10 +178,11 @@ function OrderIntake({ session_id }: { session_id: string }) {
       <header className="intake-head">
         <p className="payment-received"><CircleCheck size={18} aria-hidden="true" /> Betaling ontvangen</p>
         <h1>Vertel me over je website.</h1>
-        <p>Vul hieronder de intake in, dan weet ik wat ik voor je ga bouwen. Wil je iets met me bespreken? Stuur me gerust een bericht.</p>
+        {subscription ? <p>Je eerste maand is betaald. Vul hieronder de intake in. Binnen {commercialConfig.firstVersion.hours} uur na betaling en een complete intake bekijk je de eerste versie. Je website gaat pas online na jouw akkoord.</p>
+          : <p>Vul hieronder de intake in, dan weet ik wat ik voor je ga bouwen. Wil je iets met me bespreken? Stuur me gerust een bericht.</p>}
         <nav className="intake-contact" aria-label="Contact met Jannik over je website">
-          <a href={BUSINESS.contactPath} target="_blank" rel="noopener noreferrer"><Mail size={18} aria-hidden="true" /> Contactformulier</a>
-          <a href={BUSINESS.whatsappUrl} target="_blank" rel="noopener noreferrer"><MessageCircle size={18} aria-hidden="true" /> App Jannik</a>
+          <a onClick={() => trackMarketingEvent('contact_form_open', { location: 'paid_intake' })} href={BUSINESS.contactPath} target="_blank" rel="noopener noreferrer"><Mail size={18} aria-hidden="true" /> Contactformulier</a>
+          <a onClick={() => trackMarketingEvent('chat_whatsapp_open', { location: 'paid_intake' })} href={BUSINESS.whatsappUrl} target="_blank" rel="noopener noreferrer"><MessageCircle size={18} aria-hidden="true" /> App Jannik</a>
         </nav>
         <p className="step">Stap {step + 1} van 5 · {stepTitles[step]}</p>
         <div className="progress" aria-label={`Voortgang: stap ${step + 1} van 5`}>{stepTitles.map((title, index) => <span className={index <= step ? 'is-active' : ''} key={title} />)}</div>

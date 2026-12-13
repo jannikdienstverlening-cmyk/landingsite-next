@@ -155,7 +155,7 @@ async function markCombinedCheckoutPaid(session: Stripe.Checkout.Session, eventI
   const now = new Date().toISOString()
   const supabase = getSupabase()
   const { data: existing } = await supabase.from('orders')
-    .select('id, status, management_status, management_subscription_id')
+    .select('id, status, management_status, management_subscription_id, management_started_at')
     .eq('stripe_session_id', session.id)
     .maybeSingle()
   if (existing?.management_subscription_id && existing.management_subscription_id !== subscriptionId) {
@@ -174,7 +174,8 @@ async function markCombinedCheckoutPaid(session: Stripe.Checkout.Session, eventI
     management_checkout_session_id: session.id,
     management_subscription_id: subscriptionId,
     management_status: 'active',
-    management_started_at: now,
+    // A replay of this checkout must not move an existing sale into a new reporting period.
+    management_started_at: existing?.management_started_at ?? now,
     management_cancel_at_period_end: false,
     referral_attribution_id: attributionId,
     last_error: null,
@@ -432,7 +433,9 @@ async function handleEvent(event: Stripe.Event) {
       const checkoutType = session.metadata?.checkout_type as CheckoutType | undefined
       if (checkoutType === 'build') await markBuildPaid(session, event.id)
       else if (checkoutType === 'management') await markManagementActive(session, event.id)
-      else if (checkoutType === 'combined') await markCombinedCheckoutPaid(session, event.id)
+      else if (checkoutType === 'combined' && session.payment_status === 'paid' && session.amount_total !== 0) {
+        await markCombinedCheckoutPaid(session, event.id)
+      }
       // Het Stripe-account kan meerdere projecten bedienen; onbekende sessies horen niet bij Landingsite.nl.
       return
     }

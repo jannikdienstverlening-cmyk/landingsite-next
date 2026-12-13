@@ -156,3 +156,15 @@
   .management-customer-page .legal-content { padding: 18px; }
   .management-customer-page .primary-button { padding-inline: 12px; }
 }
+/* Keep the support launcher out of price inputs and payment controls on narrow screens. */
+@media (max-width: 1180px) {
+  .studio--sales:has(.start-page, .cost-intro) .site-chat:not(.is-open) {
+    position: static;
+    background: var(--studio-ink);
+    padding: 0 20px 24px;
+  }
+  .studio--sales:has(.start-page, .cost-intro) .site-chat:not(.is-open) .chat-launcher {
+    margin: 0 auto;
+    border-color: #b7c8bb;
+  }
+}
