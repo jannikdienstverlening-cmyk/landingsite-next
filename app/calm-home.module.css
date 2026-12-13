@@ -235,15 +235,21 @@
     height: 2px;
     background: #b15a34;
   }
-  & :global(.plan-jump) {
+  & :global(.offer-links) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 20px;
+  }
+  & :global(.offer-links a) {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    gap: 5px;
     min-height: 44px;
     font-size: 14px;
     text-underline-offset: 4px;
     color: #285b46;
   }
+  & :global(.offer-links a:first-child) { font-weight: 600; }
   & :global(.project-preview__stage) {
     border-radius: 0 0 6px 6px;
     box-shadow: 0 12px 20px -16px #132f29a6;

@@ -2,6 +2,26 @@ import { test, expect } from '@playwright/test'
 import { commercialConfig, euro } from '../config/commercial'
 
 for (const width of [360, 390, 768, 1440]) {
+  test('menu Kosten en snelkoppeling naar offerte op ' + width, async ({ page }, info) => {
+    await page.setViewportSize({ width, height: 844 })
+    await page.goto('/')
+    const shortcut = page.locator('.studio-hero').getByRole('link', { name: 'Vergelijk je offerte' })
+    await expect(shortcut).toBeInViewport()
+    await page.evaluate(() => document.fonts.ready)
+    await page.screenshot({ path: info.outputPath('links-' + width + '.png') })
+    await shortcut.click()
+    await expect(page).toHaveURL(/\/kosten-website-laten-maken#vergelijk$/)
+    await expect(page.getByRole('heading', { name: 'Wat staat er op je offerte?' })).toBeInViewport()
+    await page.goto('/')
+    const menu = page.locator('.studio-menu')
+    if (await menu.isVisible()) await menu.click()
+    await page.locator('header').getByRole('link', { name: 'Kosten', exact: true }).click()
+    await expect(page).toHaveURL(/\/kosten-website-laten-maken$/)
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Wat kost een website laten maken?')
+  })
+}
+
+for (const width of [360, 390, 768, 1440]) {
   test('offerte naar nieuwe abonnee ' + width, async ({ browser, baseURL }, info) => {
     const page = await browser.newPage({ baseURL, viewport: { width, height: 844 }, hasTouch: width < 1000 })
     const events: Record<string, string>[] = []

@@ -21,7 +21,7 @@ export function StudioHeader({ light = false }: { light?: boolean }) {
         <Logo variant={light ? 'dark' : 'light'} />
         <nav className="studio-nav" aria-label="Hoofdnavigatie">
           <Link href="/#werk">Werk</Link>
-          <Link href="/#pakketten">Kosten</Link>
+          <Link href="/kosten-website-laten-maken">Kosten</Link>
           <Link href="/#aanpak">Aanpak</Link>
           <Link href="/#beheer">Beheer</Link>
           <Link href="/#faq">Vragen</Link>
@@ -138,7 +138,10 @@ export function StudioHero() {
             <a className="button button--text" href="#werk" data-analytics-event="hero_work_click">Bekijk live werk</a>
           </div>
           <p className="studio-hero__trust">Eerst bekijken. Pas online na jouw akkoord.</p>
-          <a className="plan-jump" href="#websiteplan">Wat past bij mijn bedrijf? <span aria-hidden="true">↓</span></a>
+          <div className="offer-links">
+            <Link href="/kosten-website-laten-maken#vergelijk">Vergelijk je offerte <span aria-hidden="true">→</span></Link>
+            <a className="plan-jump" href="#websiteplan">Wat past bij mij? <span aria-hidden="true">↓</span></a>
+          </div>
         </div>
         <div className="studio-projects" id="werk">
           <div className="showcase-heading"><p>Een kijkje in mijn werk</p><Link href="/werk" data-analytics-event="case_view">Alle projecten</Link></div>

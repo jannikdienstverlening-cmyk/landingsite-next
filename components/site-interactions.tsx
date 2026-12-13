@@ -8,7 +8,7 @@ import { trackMarketingEvent, type MarketingEvent } from '@/lib/analytics'
 
 const navigation = [
   ['Werk', '/#werk'],
-  ['Kosten', '/#pakketten'],
+  ['Kosten', '/kosten-website-laten-maken'],
   ['Aanpak', '/#aanpak'],
   ['Beheer', '/#beheer'],
   ['Vragen', '/#faq'],
