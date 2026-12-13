@@ -77,3 +77,37 @@ test('feitenoverzicht is openbaar, verkoopoverzicht is beveiligd', async ({ requ
   expect(facts.ok()).toBe(true)
   expect(await facts.text()).toContain('€' + commercialConfig.management.monthlyPrice + ' per maand inclusief btw')
 })
+
+test('beheer toont open intakes en controleert alleen-lezen de betaalinstellingen', async ({ page }) => {
+  await page.route('**/api/admin/orders', route => route.fulfill({ json: {
+    asOf: Date.parse('2026-12-13T14:00:00Z'), partners: [], commissions: [],
+    orders: [{ id: 'local', status: 'paid', management_started_at: '2026-12-11T13:00:00Z', management_status: 'active', pakket: 'pro', created_at: '2026-12-11T13:00:00Z', intake_forms: [], generated_pages: [] }],
+  } }))
+  await page.route('**/api/admin/overview', route => route.fulfill({ json: { waiting: 1, overdue: 0, pages: [{ page: '/werk', count: 1 }] } }))
+  await page.route('**/api/admin/stripe-health', route => {
+    expect(route.request().method()).toBe('GET')
+    return route.fulfill({ json: { ready: false, checks: { webhooks: { ok: false } } } })
+  })
+  await page.goto('/admin')
+  await expect(page.getByText('/werk: 1')).toBeVisible()
+  await page.getByText('Intake herinneren').click()
+  await expect(page.getByText(/Heb je hulp nodig bij het invullen/)).toBeVisible()
+  await page.getByRole('button', { name: 'Controleer Stripe-instellingen' }).click()
+  await expect(page.getByText('Controleer: Betaalmeldingen')).toBeVisible()
+})
+
+for (const width of [390, 1440]) {
+  test(`klantportaal: contact bij actief abonnement op ${width}px`, async ({ page }, testInfo) => {
+    await page.setViewportSize({ width, height: 900 })
+    await page.route('**/api/management/status?*', route => route.fulfill({ json: {
+      management: { management_started_at: '2026-12-04T10:00:00Z', management_status: 'active', can_activate: false },
+    } }))
+    await page.goto('/beheer/local-test?token=local-only')
+    await expect(page.getByRole('link', { name: 'Stuur een bericht' })).toHaveAttribute('href', '/#contact')
+    await expect(page.getByRole('link', { name: 'app Jannik' })).toHaveAttribute('rel', /noreferrer/)
+    await expect(page.getByText('Open beveiligd klantportaal')).toBeVisible()
+    await expect(page.getByText('Websitebeheer activeren')).toHaveCount(0)
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+    await page.screenshot({ path: testInfo.outputPath('portal-' + width + '.png'), fullPage: true })
+  })
+}

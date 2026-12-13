@@ -132,3 +132,27 @@
   .studio--sales .studio-hero .project-preview__domain { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .studio--sales .chat-launcher { width: 46px; height: 46px; }
 }
+
+.legal-page.management-customer-page {
+  --green-dark: #285b46;
+  --muted: #485e54;
+  background: #f6f7f2;
+  color: #203f35;
+  padding-block: 44px;
+  font-family: var(--font-calm-sans), sans-serif;
+}
+.management-customer-page .legal-shell > h1 {
+  font: 400 48px/1.12 var(--font-calm-serif), Georgia, serif;
+  overflow-wrap: anywhere;
+}
+.management-customer-page .legal-back { margin-bottom: 30px; text-underline-offset: 4px; }
+.management-customer-page .legal-content { border: 0; border-top: 3px solid #285b46; border-radius: 0; }
+.management-customer-page .legal-content h2 { font: 600 21px/1.24 var(--font-calm-sans), sans-serif; }
+.management-customer-page .legal-content p { color: #39574a; line-height: 1.65; }
+.management-customer-page .primary-button { background: #285b46; color: white; font: 600 15px var(--font-calm-sans), sans-serif; border: 0; border-radius: 4px; box-shadow: none; }
+.management-customer-page .primary-button:hover { background: #193f30; }
+@media (max-width: 600px) {
+  .management-customer-page .legal-shell > h1 { font-size: 32px; }
+  .management-customer-page .legal-content { padding: 18px; }
+  .management-customer-page .primary-button { padding-inline: 12px; }
+}

@@ -19,7 +19,11 @@ test('homepage toont echte projecten en een consistente hoofdactie', async ({ pa
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Jij onderneemt. Ik regel je website.')
   await expect(page.getByRole('link', { name: 'Start mijn website' }).first()).toBeVisible()
   await expect(page.getByRole('link', { name: /Bekijk live werk/ }).first()).toBeVisible()
-  await expect(page.getByText('Ontwikkelbegeleiding.nl', { exact: true }).first()).toBeVisible()
+  await expect(page.locator('#hero-case-title')).toHaveText('Dippingpools.com')
+  const project = page.getByRole('button', { name: 'Ontwikkelbegeleiding.nl', exact: true })
+  await expect(project).toBeVisible()
+  await project.click()
+  await expect(page.locator('#hero-case-title')).toHaveText('Ontwikkelbegeleiding.nl')
   await expect(page.locator('footer')).toContainText('Jannik Dienstverlening')
 
   const body = await page.locator('body').innerText()

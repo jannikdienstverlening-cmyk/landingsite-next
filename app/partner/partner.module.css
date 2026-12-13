@@ -87,6 +87,7 @@
 .partner:global(.studio--sales) :global(.partner-example) { padding: 0 0 36px; border-color: #b7c9be; }
 .partner:global(.studio--sales) :global(.partner-example h3),
 .partner:global(.studio--sales) :global(.rolling-example h3) { color: var(--partner-ink); font-size: 26px; }
+.partner:global(.studio--sales) :global(.partner-example .partner-example-head p:not(.section-kicker)),
 .partner:global(.studio--sales) :global(.partner-example p),
 .partner:global(.studio--sales) :global(.rolling-example p) { color: var(--partner-text); font-size: 15px; }
 .partner:global(.studio--sales) :global(.example-levels) { border-color: #b7c9be; }
