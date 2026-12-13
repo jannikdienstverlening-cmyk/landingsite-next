@@ -2,6 +2,8 @@
 
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
+import { OrderOverview } from '@/components/order-overview'
+import { needsIntake } from '@/lib/order-overview'
 import { pricingConfig } from '@/config/pricing'
 
 const css = `.admin-page{min-height:100vh;background:#f1f6f3;color:#0a2119;padding:96px 24px 60px}.admin-nav{position:fixed;inset:0 0 auto;z-index:10;height:68px;background:#071c16;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 28px}.admin-logo{font-family:var(--font-syne),sans-serif;font-weight:850;text-decoration:none}.admin-logo span{color:#47dda3}.admin-nav button,.admin-button{border:1px solid #a9bbb3;background:#fff;color:#0a2119;border-radius:99px;padding:8px 12px;cursor:pointer;font-weight:750;text-decoration:none}.admin-nav button{background:transparent;border-color:#ffffff35;color:#fff}.admin-button.primary{background:#0b4936;color:#fff;border-color:#0b4936}.admin-button.danger{color:#9d3029}.admin-button:disabled{opacity:.5;cursor:wait}.admin-wrap{width:min(1180px,100%);margin:auto}.admin-head{display:flex;justify-content:space-between;gap:20px;align-items:end;margin-bottom:28px}.admin-head h1{font-family:var(--font-syne),sans-serif;font-size:clamp(2.3rem,6vw,3.4rem);margin:0}.admin-head p{color:#657a72}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:34px}.stat{padding:20px;border:1px solid #d5e2dc;border-radius:16px;background:#fff}.stat strong{display:block;font-family:var(--font-syne),sans-serif;font-size:1.9rem}.stat span{font-size:.65rem;color:#70847c;text-transform:uppercase}.admin-section{margin-top:36px}.admin-section h2{font-family:var(--font-syne),sans-serif;font-size:1.8rem}.management-workflow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;margin:18px 0 20px;overflow:hidden;border:1px solid #d5e2dc;border-radius:16px;background:#d5e2dc}.management-workflow>div{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;padding:16px;background:#fff}.management-workflow>div>strong{display:grid;width:30px;height:30px;place-items:center;border-radius:50%;background:#e4f7ee;color:#0b4936}.management-workflow span{color:#657a72;font-size:.75rem;line-height:1.45}.management-workflow b{display:block;margin-bottom:2px;color:#0a2119;font-size:.8rem}.table-wrap{overflow:auto;border:1px solid #d5e2dc;border-radius:18px;background:#fff}table{width:100%;min-width:980px;border-collapse:collapse;font-size:.72rem}th,td{text-align:left;padding:14px;border-bottom:1px solid #e2ebe7;vertical-align:top}th{font-size:.6rem;text-transform:uppercase;color:#71867d}td a{color:#147c59}.status{display:inline-block;padding:4px 7px;border-radius:99px;background:#edf3f0;text-transform:none;font-size:.6rem}.status-active,.status-approved,.status-completed{background:#dff8ec;color:#126d4a}.status-failed,.status-rejected,.status-payment_failed,.status-past_due{background:#fee9e7;color:#a52f27}.status-awaiting_go_live,.status-pending,.status-pending_review{background:#fff3d6;color:#805f14}.actions{display:flex;min-width:230px;flex-wrap:wrap;gap:6px}.management-link-box{display:grid;width:280px;max-width:100%;gap:7px;margin-top:6px;padding:10px;border:1px solid #b9dfcf;border-radius:10px;background:#f0faf5}.management-link-box>span{color:#126d4a;font-size:.62rem;font-weight:800;text-transform:uppercase}.management-link-box code{display:block;overflow:hidden;color:#42574e;font:500 .65rem/1.4 ui-monospace,monospace;text-overflow:ellipsis;white-space:nowrap}.management-link-actions{display:flex;flex-wrap:wrap;gap:6px}.row-error{max-width:250px;color:#a52f27}.login-page{min-height:100vh;display:grid;place-items:center;background:#071c16;padding:24px}.login-box{width:min(400px,100%);background:#f3f8f5;border-radius:24px;padding:36px;color:#0a2119}.login-box h1{font-family:var(--font-syne),sans-serif}.login-box label{display:block;font-size:.75rem;font-weight:800}.login-box input{width:100%;padding:13px;margin:8px 0 14px;border:1px solid #cbdad3;border-radius:11px}.login-box button{width:100%;padding:14px;border:0;border-radius:99px;background:#0b4936;color:#fff;font-weight:800}.admin-error{color:#a52f27}.admin-note{color:#657a72;font-size:.8rem}@media(max-width:760px){.stats{grid-template-columns:1fr 1fr}.admin-head{align-items:flex-start;flex-direction:column}.admin-page{padding-inline:12px}.management-workflow{grid-template-columns:1fr}}`
@@ -30,6 +32,7 @@ export default function AdminPage() {
   const [commissions, setCommissions] = useState<CommissionRow[]>([])
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
+  const [asOf, setAsOf] = useState(0)
   const [busy, setBusy] = useState('')
   const [notice, setNotice] = useState('')
   const [managementLinks, setManagementLinks] = useState<Record<string, string>>({})
@@ -39,7 +42,7 @@ export default function AdminPage() {
     const data = await response.json()
     if (response.status === 401) { setAuth(false); return }
     if (!response.ok) throw new Error(data.error || 'Beheerdata ophalen mislukt.')
-    setOrders(data.orders); setPartners(data.partners); setCommissions(data.commissions); setAuth(true)
+    setAsOf(data.asOf); setOrders(data.orders); setPartners(data.partners); setCommissions(data.commissions); setAuth(true)
   }
 
   useEffect(() => {
@@ -50,7 +53,7 @@ export default function AdminPage() {
       if (!active) return
       if (response.status === 401) { setAuth(false); return }
       if (!response.ok) throw new Error(data.error || 'Beheerdata ophalen mislukt.')
-      setOrders(data.orders); setPartners(data.partners); setCommissions(data.commissions); setAuth(true)
+      setAsOf(data.asOf); setOrders(data.orders); setPartners(data.partners); setCommissions(data.commissions); setAuth(true)
     }).catch(caught => {
       if (active) { setError(caught instanceof Error ? caught.message : 'Dashboard controleren mislukt.'); setAuth(false) }
     })
@@ -109,6 +112,7 @@ export default function AdminPage() {
     {notice && <p className="admin-note" role="status">{notice}</p>}
     <div className="stats"><div className="stat"><strong>{orders.length}</strong><span>Bouworders</span></div><div className="stat"><strong>{activeManagement}</strong><span>Actief beheer</span></div><div className="stat"><strong>{partners.filter((partner) => partner.status === 'pending').length}</strong><span>Partnerchecks</span></div><div className="stat"><strong>€{pendingCommission}</strong><span>Handmatige commissiecheck</span></div></div>
 
+    <OrderOverview key={asOf} />
     <section className="admin-section">
       <h2>Orders en Websitebeheer</h2>
       <p className="admin-note">Nieuwe orders betalen alleen de eerste abonnementsmaand; websitebouw is inbegrepen. De losse activatielink hieronder blijft alleen beschikbaar voor historische orders zonder abonnement. Hieronder staat de werkwijze voor die historische orders.</p>
@@ -122,7 +126,11 @@ export default function AdminPage() {
         const managementLink = managementLinks[order.id]
         return <tr key={order.id}>
           <td>{new Date(order.created_at).toLocaleDateString('nl-NL')}</td>
-          <td>{intakeName(order)}<br /><small>{order.email}</small></td>
+          <td>{intakeName(order)}<br /><small>{order.email}</small>
+            {needsIntake(order, asOf) && <details><summary>Intake herinneren</summary>
+              <p>Hoi, ik heb je betaling ontvangen. Heb je hulp nodig bij het invullen van de intake? Laat me weten waar je vastloopt, dan kijk ik met je mee. Groet, Jannik</p>
+            </details>}
+          </td>
           <td>{order.pakket}</td>
           <td><span className={`status status-${order.status}`}>{order.status}</span></td>
           <td><span className={`status status-${order.management_status}`}>{managementStatusLabels[order.management_status] ?? order.management_status}</span></td>

@@ -14,6 +14,7 @@ import {
 } from '@/components/studio-site'
 import { commercialConfig, websiteOffer } from '@/config/commercial'
 import { ReferralCapture } from '@/components/referral-capture'
+import { WebsitePlan } from '@/components/website-plan'
 import { SocialFeedSection } from '@/components/social-feed'
 import { seoPage } from '@/content/seo-pages'
 import { BUSINESS } from '@/lib/business'
@@ -22,7 +23,11 @@ import styles from './calm-home.module.css'
 import { calmSans, calmSerif } from './fonts'
 
 const homepageContent = seoPage('/')
-export const metadata: Metadata = seoMetadata(homepageContent)
+const homeMetadata = seoMetadata(homepageContent)
+export const metadata: Metadata = {
+  ...homeMetadata,
+  alternates: { ...homeMetadata.alternates, types: { 'text/plain': '/llms.txt' } },
+}
 
 function homepageFaqs(): StudioFaq[] {
   return [
@@ -95,6 +100,7 @@ export default async function HomePage() {
       <StudioHeader light />
       <main id="main-content">
         <StudioHero />
+        <WebsitePlan />
         <Pricing />
         <ProcessSection />
         <FounderSection />

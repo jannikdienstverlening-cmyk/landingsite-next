@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import Image from 'next/image'
-import { Check, ChevronRight, Monitor, Smartphone } from 'lucide-react'
+import { Monitor, Smartphone } from 'lucide-react'
 import type { PortfolioProject } from '@/data/portfolio'
 import { trackMarketingEvent } from '@/lib/analytics'
 
@@ -62,13 +62,12 @@ export function ProjectPreview({ projects }: { projects: PortfolioProject[] }) {
         {projects.map((item, index) => (
           <button key={item.slug} type="button" aria-label={item.name} aria-pressed={selected === index} aria-controls="project-preview-stage hero-case-title" onClick={() => selectProject(index)}>
             <span className="project-preview__choice-image" aria-hidden="true">
-              <Image src={item.image} alt="" fill sizes="56px" />
+              <Image src={item.image} alt="" fill sizes="(max-width: 980px) 72px, 120px" />
             </span>
             <span className="project-preview__choice-content">
               <span className="project-preview__choice-name">{item.name}</span>
               <span className="project-preview__choice-industry">{item.industry}</span>
             </span>
-            {selected === index ? <Check className="project-preview__choice-icon" size={18} aria-hidden="true" /> : <ChevronRight className="project-preview__choice-icon" size={18} aria-hidden="true" />}
           </button>
         ))}
       </div>

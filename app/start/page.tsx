@@ -28,11 +28,27 @@ export default async function StartPage({ searchParams }: { searchParams: Promis
           <section className="start-choice">
             <p className="overline">Start mijn website</p>
             <h1>Dit wordt jouw nieuwe website.</h1>
-            <p>Voor €{commercialConfig.management.monthlyPrice} per maand inclusief btw bouw ik je website en verzorg ik de hosting en het beheer. Je betaalt geen eenmalige bouwkosten en hoeft geen pakket te kiezen.</p>
+            <p>Ik bouw je website en regel de hosting en het beheer. Geen eenmalige bouwkosten.</p>
             {cancelled && <p id="checkout-cancelled" className="form-message form-message--error" role="status" data-analytics-view="checkout_cancel">De checkout is geannuleerd. Er is niets afgeschreven.</p>}
-            <div className="start-scope">
+          </section>
+
+          <aside className="order-summary" aria-label="Bestelsamenvatting voor je website" data-analytics-view="checkout_view">
+            <h2>Je maandbedrag</h2>
+            <dl>
+              <div><dt>Websitebouw</dt><dd>Inbegrepen</dd></div>
+              <div><dt>Eerste maand website en beheer (incl. btw)</dt><dd>{euro(commercialConfig.management.monthlyPrice)}</dd></div>
+              <div className="order-summary__subtotal"><dt>Totaal excl. btw</dt><dd>{euro(amountExcludingVat(initialPayment), 2)}</dd></div>
+              <div><dt>Btw inbegrepen (21%)</dt><dd>{euro(vatFor(initialPayment), 2)}</dd></div>
+              <div className="order-summary__total"><dt>Vandaag incl. btw</dt><dd>{euro(amountIncludingVat(initialPayment), 2)}</dd></div>
+            </dl>
+            <p className="order-summary__recurring">Daarna €{commercialConfig.management.monthlyPrice} per maand incl. btw, automatisch vanaf volgende maand. Maandelijks opzegbaar aan het einde van de betaalperiode.</p>
+            <p className="order-ownership">Je gebruikt het ontwerp en de code binnen je abonnement. <Link href="/algemene-voorwaarden#website-overname" target="_blank" rel="noopener noreferrer">Overname is optioneel</Link>.</p>
+            <CheckoutButton packageId={websiteOffer.packageId} label={`Start voor €${initialPayment} via Stripe`} />
+            <p className="order-summary__help">Nog niet zeker? <Link href="/#contact">Stel eerst een vraag</Link>.</p>
+          </aside>
+          <section className="start-scope">
               <h2>Dit zit erbij</h2>
-              <p>We bouwen je website. Daarna heb je elke maand <strong>{commercialConfig.management.includedChangeMinutes} minuten voor kleine aanpassingen</strong>.</p>
+              <p>Je domeinnaam blijft van jou. Na oplevering heb je elke maand <strong>{commercialConfig.management.includedChangeMinutes} minuten voor kleine aanpassingen</strong>.</p>
               <p>Na betaling vul je de intake over je bedrijf in. Binnen {commercialConfig.firstVersion.hours} uur na betaling en een complete intake krijg je de eerste werkende versie. Pas na jouw akkoord gaat de website online.</p>
               <details>
                 <summary>Bekijk wat er precies bij zit</summary>
@@ -45,25 +61,8 @@ export default async function StartPage({ searchParams }: { searchParams: Promis
                 </dl>
                 <p>Extra pagina’s, functies, webshops en grote migraties vallen buiten dit aanbod. Extra werk spreken we vooraf apart af. Ongebruikte wijzigingstijd wordt niet opgespaard.</p>
               </details>
-            </div>
-          </section>
-
-            <aside className="order-summary" aria-label="Bestelsamenvatting voor je website" data-analytics-view="checkout_view">
-              <p className="overline">Dit betaal je</p>
-              <h2>{websiteOffer.name}</h2>
-              <dl>
-                <div><dt>Websitebouw</dt><dd>Inbegrepen</dd></div>
-                <div><dt>Eerste maand website en beheer (incl. btw)</dt><dd>{euro(commercialConfig.management.monthlyPrice)}</dd></div>
-                <div className="order-summary__subtotal"><dt>Totaal excl. btw</dt><dd>{euro(amountExcludingVat(initialPayment), 2)}</dd></div>
-                <div><dt>Btw inbegrepen (21%)</dt><dd>{euro(vatFor(initialPayment), 2)}</dd></div>
-                <div className="order-summary__total"><dt>Vandaag incl. btw</dt><dd>{euro(amountIncludingVat(initialPayment), 2)}</dd></div>
-              </dl>
-              <div className="order-summary__recurring"><span>Daarna maandelijks</span><strong>€{commercialConfig.management.monthlyPrice} incl. btw</strong><p>De volgende incasso volgt één maand na de eerste betaling. Stripe toont de exacte datum vóór bevestiging.</p></div>
-              <ul className="order-summary__facts"><li>Geen eenmalige bouwkosten</li><li>Maandelijks opzegbaar aan het einde van de betaalperiode</li><li>Domein blijft van jou</li><li>Intake opent direct na betaling</li><li>Eerste versie binnen 48 uur na betaling en complete intake</li><li>Pas online na jouw akkoord</li></ul>
               <p className="order-summary__rights" data-testid="website-rights-note">Je eigen teksten, foto’s en logo blijven van jou. Je gebruikt onze code en ons ontwerp binnen het abonnement. Overname na opzegging is vrijwillig. <Link href="/algemene-voorwaarden#website-overname" target="_blank" rel="noopener noreferrer">Bekijk de overnamebedragen</Link>.</p>
-              <CheckoutButton packageId={websiteOffer.packageId} label={`Start voor €${initialPayment} via Stripe`} />
-              <p className="order-summary__help">Nog niet zeker? <Link href="/#contact">Stel eerst een vraag</Link>.</p>
-            </aside>
+          </section>
         </div>
       </main>
       <StudioFooter />

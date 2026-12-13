@@ -2,11 +2,13 @@ import type { Metadata } from 'next'
 import { DM_Mono, Syne } from 'next/font/google'
 import { commercialConfig } from '@/config/commercial'
 import { seoPage } from '@/content/seo-pages'
+import { calmSans, calmSerif } from './fonts'
 import './globals.css'
 import './homepage.css'
 import './founder-portrait.css'
 import './seo-pages.css'
 import './sales-design.css'
+import './studio-refresh.css'
 
 const syne = Syne({ subsets: ['latin'], weight: ['400', '700', '800'], variable: '--font-syne', display: 'swap' })
 const dmMono = DM_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--font-dm-mono', display: 'swap' })
@@ -50,5 +52,5 @@ export const metadata: Metadata = {
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return <html lang="nl" data-scroll-behavior="smooth" className={`${syne.variable} ${dmMono.variable}`}><body>{children}</body></html>
+  return <html lang="nl" data-scroll-behavior="smooth" className={`${syne.variable} ${dmMono.variable} ${calmSans.variable} ${calmSerif.variable}`}><body>{children}</body></html>
 }

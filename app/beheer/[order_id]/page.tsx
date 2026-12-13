@@ -3,6 +3,8 @@
 import Link from 'next/link'
 import { useParams, useSearchParams } from 'next/navigation'
 import { useEffect, useState } from 'react'
+import { BUSINESS } from '@/lib/business'
+import { commercialConfig } from '@/config/commercial'
 import { pricingConfig } from '@/config/pricing'
 import { trackMarketingEvent } from '@/lib/analytics'
 
@@ -149,6 +151,11 @@ export default function ManagementPage() {
             </section>
           )}
 
+          {management?.management_status === 'active' && <section>
+            <h2>Iets laten aanpassen?</h2>
+            <p>Voor kleine wijzigingen heb je per betaalmaand maximaal {commercialConfig.management.includedChangeMinutes} minuten. Geef door om welke pagina het gaat en wat je wilt veranderen.</p>
+            <p><Link href="/#contact" referrerPolicy="no-referrer">Stuur een bericht</Link> of <a href={BUSINESS.whatsappUrl} target="_blank" rel="noopener noreferrer">app Jannik</a>.</p>
+          </section>}
           <section>
             <h2>Na opzegging</h2>
             <p>Na de betaalde periode stoppen hosting, technisch beheer, kleine wijzigingen en toekomstige partnercommissies die aan dit abonnement zijn gekoppeld. Voor overdracht stemmen we de praktische stappen met je af.</p>

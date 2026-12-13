@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { ProjectTour } from '@/components/project-tour'
 import { AnalyticsLayer } from '@/components/site-interactions'
 import { Breadcrumbs, PageProvenance } from '@/components/seo-page'
 import { BrowserFrame, MobileProjectFrame, StudioFooter, StudioHeader } from '@/components/studio-site'
@@ -36,7 +37,7 @@ export default function WorkPage() {
         <header className="studio-page-hero studio-shell">
           <p className="overline">Websites voor zzp’ers en kleine bedrijven</p>
           <h1>{content.h1}</h1>
-          <p>Wij maken websites die je bedrijf duidelijk laten zien. Met je diensten, foto’s en een makkelijke manier om contact op te nemen. Jannik bouwt de website en verzorgt daarna de hosting en het beheer.</p>
+          <p>Van het kiezen van een zwembad tot het plannen van een kennismaking. Kijk hoe ik het voor klanten makkelijker maak om de volgende stap te zetten.</p>
           <div className="studio-actions"><Link className="button button--primary" href="/start" data-analytics-event="hero_start_click" data-analytics-location="work">Start mijn website</Link><a className="button button--text" href="#projecten">Bekijk de voorbeelden</a></div>
           <PageProvenance updatedAt={content.updatedAt} />
         </header>
@@ -44,13 +45,16 @@ export default function WorkPage() {
           {portfolioProjects.map((project, index) => (
             <article className="work-detail" id={project.slug} key={project.slug}>
               <div className="work-detail__meta"><p>{project.industry}</p><h2>{project.name.replace(/\.nl$/, '')}</h2><span className="work-detail__domain">{project.domain}</span><a href={project.url} target="_blank" rel="noopener noreferrer" aria-label={`Bekijk live website: ${project.name}`} data-analytics-event="case_outbound_click" data-analytics-project={project.slug}>Bekijk live website</a></div>
-              <div className="work-detail__media">
-                <a href={project.url} target="_blank" rel="noopener noreferrer" aria-label={`Open ${project.name}`} data-analytics-event="case_outbound_click" data-analytics-project={project.slug}>
-                  <BrowserFrame project={project} priority={index === 0} />
-                </a>
-                <MobileProjectFrame project={project} priority={index === 0} />
-              </div>
+              <ProjectTour name={project.name} slug={project.slug}>
+                <div className="work-detail__media">
+                  <a href={project.url} target="_blank" rel="noopener noreferrer" aria-label={`Open ${project.name}`} data-analytics-event="case_outbound_click" data-analytics-project={project.slug}>
+                    <BrowserFrame project={project} priority={index === 0} />
+                  </a>
+                  <MobileProjectFrame project={project} priority={index === 0} />
+                </div>
+              </ProjectTour>
               <div className="work-detail__story"><p><strong>De vraag</strong>{project.problem}</p><p><strong>Opgeleverd</strong>{project.result}</p><ul>{project.features.map((feature) => <li key={feature}>{feature}</li>)}</ul></div>
+              <Link className="work-start" href="/start" data-analytics-event="hero_start_click" data-analytics-location="project" data-analytics-project={project.slug}>Ik wil ook zo’n website <span aria-hidden="true">→</span></Link>
             </article>
           ))}
         </section>

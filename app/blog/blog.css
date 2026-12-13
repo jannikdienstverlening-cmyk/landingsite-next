@@ -87,3 +87,6 @@
   .blog-close__inner { align-items: stretch; flex-direction: column; }
   .blog-close .button { width: 100%; }
 }
+.blog-page .article-next { margin-top: 40px; padding: 18px 22px; background: #e8eee7; border-left: 3px solid #285b46; }
+.blog-page .article-next a { color: #203f35; text-underline-offset: 4px; line-height: 1.65; }
+.blog-page .article-next + .blog-related { margin-top: 44px; }

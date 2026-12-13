@@ -69,11 +69,11 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   }
 
   return (
-    <div className="studio studio-page blog-page">
+    <div className="studio studio-page studio--sales blog-page">
       <a className="skip-link" href="#main-content">Ga naar de inhoud</a>
       <AnalyticsLayer />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, '\\u003c') }} />
-      <StudioHeader />
+      <StudioHeader light />
       <Breadcrumbs items={[{ label: 'Blog', href: '/blog' }, { label: post.title, href: `/blog/${post.slug}` }]} />
       <main id="main-content">
         <article className="blog-article">
@@ -103,6 +103,15 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                   {section.bullets && <ul>{section.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul>}
                 </section>
               ))}
+              <div className="article-next">
+                {/formulier|knopteksten|bovenaan/.test(post.slug)
+                  ? <Link href="/landingspagina-laten-maken">Van de eerste kop naar een aanvraag: bekijk de landingspagina van Dippingpools</Link>
+                  : /dienstenpagina|zakelijke-website|koppenstructuur/.test(post.slug)
+                    ? <Link href="/website-laten-maken-zzp">Bekijk hoe ik de diensten van een zzp’er op een website indeel</Link>
+                    : /mobiel|afbeelding|kleurcontrast/.test(post.slug)
+                      ? <Link href="/werk">Bekijk de mobiele en desktopversie van vijf websites</Link>
+                      : <Link href="/kosten-website-laten-maken">Liever je website laten bouwen en bijhouden? Bekijk de maandkosten</Link>}
+              </div>
               <nav className="blog-related" aria-label="Verder lezen">
                 <strong>Verder kijken</strong>
                 {post.relatedLinks.map((link) => <Link href={link.href} key={link.href}>{link.label} <span aria-hidden="true">↗</span></Link>)}
@@ -113,8 +122,8 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
         <section className="blog-close">
           <div className="studio-shell blog-close__inner">
-            <div><p className="overline">Klaar om te starten?</p><h2>Laat je aanbod helder op de pagina staan.</h2></div>
-            <Link className="button button--light" href="/start" data-analytics-event="hero_start_click" data-analytics-location="blog_article">Start mijn website</Link>
+            <div><p className="overline">Klaar om te starten?</p><h2>Wil je dat ik je website bouw en bijhoud?</h2></div>
+            <Link className="button button--primary" href="/start" data-analytics-event="hero_start_click" data-analytics-location="blog_article">Start mijn website</Link>
           </div>
         </section>
       </main>

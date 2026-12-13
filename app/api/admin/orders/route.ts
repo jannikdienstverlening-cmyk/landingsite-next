@@ -17,5 +17,5 @@ export async function GET(request: NextRequest) {
     supabase.from('partner_commissions').select('id, partner_id, order_id, level, amount_cents, stripe_invoice_id, available_at, status, audit_note, created_at').order('created_at', { ascending: false }).limit(200),
   ])
   if (error || partnerError || commissionError) return Response.json({ error: 'Beheerdata ophalen mislukt.' }, { status: 500 })
-  return Response.json({ orders: data ?? [], partners: partners ?? [], commissions: commissions ?? [] })
+  return Response.json({ asOf: Date.now(), orders: data ?? [], partners: partners ?? [], commissions: commissions ?? [] })
 }

@@ -68,7 +68,7 @@ export async function POST(request: NextRequest) {
     updated_at: new Date().toISOString(),
   }, { onConflict: 'order_id' })
   if (error) {
-    console.error('Intake opslaan mislukt', error)
+    console.error('Intake opslaan mislukt')
     return Response.json({ error: 'De intake kon niet worden opgeslagen.' }, { status: 500 })
   }
   return Response.json({ order_id: order.id })

@@ -18,11 +18,11 @@ export function Breadcrumbs({ items }: { items: Array<{ label: string; href: str
 
 export function SeoPage({ children, breadcrumbs, schema }: { children: ReactNode; breadcrumbs: Array<{ label: string; href: string }>; schema?: Record<string, unknown> }) {
   return (
-    <div className="studio studio-page seo-page">
+    <div className="studio studio-page studio--sales seo-page">
       <a className="skip-link" href="#main-content">Ga naar de inhoud</a>
       <AnalyticsLayer />
       {schema && <JsonLd data={schema} />}
-      <StudioHeader />
+      <StudioHeader light />
       <Breadcrumbs items={breadcrumbs} />
       <main id="main-content">{children}</main>
       <StudioFooter />

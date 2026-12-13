@@ -54,7 +54,7 @@ export function StudioFooter() {
             <Link href="/kosten-website-laten-maken">Kosten</Link>
             <Link href="/over-landingsite">Over</Link>
             <Link href="/#aanpak">Aanpak</Link>
-            <Link href="/#pakketten">Kosten</Link>
+            <Link href="/#websiteplan">Websiteplan</Link>
             <Link href="/#beheer">Beheer</Link>
           </nav>
           <nav aria-label="Voorwaarden en contact">
@@ -120,24 +120,25 @@ export function MobileProjectFrame({ project, priority = false }: { project: Por
 
 export function StudioHero() {
   const additionalProjects = portfolioProjects.slice(1)
-  const homepage = seoPage('/')
+  const [opening, ...promise] = seoPage('/').h1.split('. ')
   return (
     <section className="studio-hero">
       <div className="studio-shell studio-hero__grid">
         <div className="studio-hero__copy">
           <p className="overline">Websites voor zzp’ers en kleine bedrijven</p>
-          <h1>{homepage.h1}</h1>
+          <h1>{opening}{promise.length > 0 && <>. <em>{promise.join('. ')}</em></>}</h1>
         </div>
         <div className="studio-hero__offer">
           <p className="studio-hero__intro">
-            Je vertelt wat je doet. Ik maak er een duidelijke website van. Voor jou als zelfstandige of klein bedrijf, met de hosting en het beheer erbij.
+            Ik bouw je website en houd hem bij. Je klanten zien wat je doet, bekijken je werk en kunnen meteen contact opnemen.
           </p>
-          <p className="studio-hero__micro"><strong>€{commercialConfig.management.monthlyPrice} per maand</strong> inclusief btw. Websitebouw, hosting en beheer inbegrepen. Geen eenmalige bouwkosten.</p>
+          <p className="studio-hero__micro"><strong>€{commercialConfig.management.monthlyPrice} per maand</strong> incl. btw<br />Hosting en beheer inbegrepen. Geen bouwkosten.</p>
           <div className="studio-actions">
             <Link className="button button--primary" href="/start" data-analytics-event="hero_start_click" data-analytics-location="hero">Start mijn website</Link>
             <a className="button button--text" href="#werk" data-analytics-event="hero_work_click">Bekijk live werk</a>
           </div>
           <p className="studio-hero__trust">Eerst bekijken. Pas online na jouw akkoord.</p>
+          <a className="plan-jump" href="#websiteplan">Wat past bij mijn bedrijf? <span aria-hidden="true">↓</span></a>
         </div>
         <div className="studio-projects" id="werk">
           <div className="showcase-heading"><p>Een kijkje in mijn werk</p><Link href="/werk" data-analytics-event="case_view">Alle projecten</Link></div>
