@@ -30,6 +30,97 @@ const baseUrl = 'https://www.landingsite.nl'
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: 'wanneer-open-je-een-link-in-een-nieuw-tabblad',
+    status: 'published',
+    title: 'Wanneer open je een link in een nieuw tabblad?',
+    description: 'Bepaal per link of hetzelfde tabblad volstaat, wanneer een nieuw tabblad nuttig is en hoe je bezoekers vooraf duidelijk waarschuwt.',
+    excerpt: 'Een nieuw tabblad is zelden de beste standaard. Met deze beslisroute kies je bewust per link en voorkom je dat bezoekers onverwacht de draad kwijtraken.',
+    category: 'Toegankelijkheid',
+    primaryKeyword: 'link openen in nieuw tabblad',
+    secondaryKeywords: ['wanneer target blank gebruiken', 'link nieuw venster toegankelijkheid', 'externe link nieuw tabblad'],
+    searchIntent: 'Bepalen wanneer een link op een zakelijke website in hetzelfde of een nieuw tabblad moet openen',
+    publishedAt: '2026-12-18',
+    updatedAt: '2026-12-18',
+    author: 'Jannik',
+    reviewer: 'Jannik',
+    readingTime: '6 minuten',
+    sources: [
+      'https://www.w3.org/WAI/WCAG22/Techniques/general/G200',
+      'https://www.w3.org/WAI/WCAG22/Techniques/general/G201',
+      'https://www.w3.org/WAI/WCAG22/Techniques/html/H83',
+      'https://www.w3.org/WAI/WCAG22/Understanding/change-on-request',
+    ],
+    sections: [
+      {
+        heading: 'Gebruik hetzelfde tabblad als uitgangspunt',
+        paragraphs: [
+          'Laat een gewone link in het huidige tabblad openen, tenzij er een concrete reden is om daarvan af te wijken. De bezoeker kan dan met de terugknop naar de vorige pagina en houdt zelf de keuze om via het browsermenu, een middelste muisklik of een sneltoets een nieuw tabblad te openen.',
+          'W3C adviseert nieuwe vensters en tabbladen te beperken, omdat een onverwachte wisseling desoriënterend kan zijn. Dat geldt ook voor externe links. Alleen het feit dat een bestemming op een ander domein staat, is geen inhoudelijke reden om het gedrag van de browser over te nemen.',
+        ],
+      },
+      {
+        heading: 'Kijk eerst of de bezoeker voortgang kan verliezen',
+        paragraphs: [
+          'Een nieuw tabblad kan nuttig zijn wanneer de bezoeker anders lastig terugkomt bij onopgeslagen werk. W3C noemt als voorbeeld uitgebreide hulp bij een formulier: de uitleg opent apart zodat reeds ingevulde gegevens niet uit beeld raken of verloren gaan.',
+          'Stel daarom niet de vraag of jij de bezoeker op je website wilt houden. Vraag of hetzelfde tabblad een taak aantoonbaar kwetsbaar maakt. Bij een gewone bronverwijzing, projectlink, routebeschrijving of sociaal profiel is dat meestal niet zo. Bij contextuele hulp tijdens een lang formulier kan het wel een bewuste keuze zijn.',
+        ],
+        bullets: [
+          'Staat er onopgeslagen invoer of een lopende stap op de huidige pagina?',
+          'Kan de bezoeker via de terugknop betrouwbaar terugkeren?',
+          'Is de tweede pagina alleen ter ondersteuning van de huidige taak?',
+          'Is een korte uitleg op dezelfde pagina eenvoudiger dan een extra tabblad?',
+        ],
+      },
+      {
+        heading: 'Waarschuw vóórdat het nieuwe tabblad opent',
+        paragraphs: [
+          'Opent een link bij normale activering toch een nieuw tabblad, maak dat dan vooraf duidelijk. W3C beschrijft dit als goede praktijk: de waarschuwing helpt bezoekers begrijpen dat de terugknop hen niet naar de vorige pagina brengt en dat zij naar het eerdere tabblad moeten terugkeren.',
+          'Zet de waarschuwing in of bij de link. Een formulering als “Bekijk de invulhulp (opent in nieuw tabblad)” is direct begrijpelijk. Gebruik je een herkenbaar pictogram, geef dan ook een tekstuele beschrijving die hulptechnologie kan doorgeven. Een pictogram zonder toegankelijke naam is niet voor iedereen een waarschuwing.',
+        ],
+      },
+      {
+        heading: 'Maak onderscheid tussen advies en een harde WCAG-eis',
+        paragraphs: [
+          'De W3C-technieken G200 en G201 zijn adviserend. Zij geven praktische manieren om nieuwe tabbladen te beperken en vooraf te melden, maar zijn op zichzelf geen verplichte technische invulling van één succescriterium. Schrijf in een interne checklist daarom niet dat iedere externe link volgens WCAG in hetzelfde tabblad moet openen.',
+          'WCAG 2.2 beschrijft onder “Change on Request” dat veranderingen van context voorspelbaar en door de gebruiker aangestuurd moeten zijn. De bijbehorende uitleg noemt een nieuw venster of tabblad een verandering van de viewport. Juist daarom is een expliciete keuze en een voorafgaande waarschuwing zorgvuldiger dan overal automatisch hetzelfde patroon toepassen.',
+        ],
+      },
+      {
+        heading: 'Controleer de techniek én de zichtbare tekst',
+        paragraphs: [
+          'Controleer in de HTML welke links een target-attribuut gebruiken. `target="_blank"` vraagt de browser om een nieuwe browsecontext te openen. W3C-techniek H83 combineert dit met linktekst die het nieuwe venster vooraf benoemt. Zonder het target-attribuut kan de bezoeker zelf bepalen of een nieuw tabblad nodig is.',
+          'Let daarnaast op links die via JavaScript een venster openen. Test niet alleen de broncode, maar activeer iedere verdachte link met muis en toetsenbord. Controleer vervolgens of de waarschuwing zichtbaar is, door een schermlezer kan worden aangekondigd en nog klopt wanneer de bestemming later verandert.',
+        ],
+      },
+      {
+        heading: 'Voorkom automatische pop-ups',
+        paragraphs: [
+          'Open geen nieuw venster zodra een pagina laadt, een veld focus krijgt of iemand alleen tekst invoert. De bezoeker heeft dan niet bewust om de contextwisseling gevraagd. Laat een apart venster alleen volgen op een herkenbare link of knop en beschrijf vóór activering wat er gebeurt.',
+          'Een melding achteraf is te laat: de bezoeker moet de keuze kunnen begrijpen voordat het tabblad opent. Houd de formulering overal hetzelfde, zodat vergelijkbare links voorspelbaar gedrag en dezelfde waarschuwing hebben.',
+        ],
+      },
+      {
+        heading: 'Loop de website na met een korte beslisroute',
+        paragraphs: [
+          'Maak een lijst van links met `target="_blank"` en van scripts die een venster openen. Noteer per link de huidige pagina, bestemming, reden voor het nieuwe tabblad en aanwezige waarschuwing. Verwijder het afwijkende gedrag wanneer er geen concrete taakreden is.',
+          'Test daarna de overgebleven links op mobiel en desktop. Op mobiel is minder ruimte om meerdere tabbladen te overzien; controleer daarom ook of de bezoeker de oorspronkelijke pagina gemakkelijk terugvindt. Herhaal deze controle wanneer formulieren, navigatie of externe hulpmiddelen veranderen.',
+        ],
+        bullets: [
+          'Gewone links openen standaard in hetzelfde tabblad',
+          'Ieder nieuw tabblad heeft een concrete reden binnen de taak',
+          'De waarschuwing staat vóór activering in zichtbare en toegankelijke tekst',
+          'Muis- en toetsenbordbediening geven hetzelfde voorspelbare resultaat',
+          'De terugroute naar de oorspronkelijke taak is handmatig gecontroleerd',
+        ],
+      },
+    ],
+    relatedLinks: [
+      { label: 'Schrijf duidelijke link- en knopteksten', href: '/blog/hoe-schrijf-je-duidelijke-link-en-knopteksten' },
+      { label: 'Test je website met alleen het toetsenbord', href: '/blog/hoe-test-je-een-website-met-alleen-je-toetsenbord' },
+      { label: 'Controleer je website op gebroken links', href: '/blog/hoe-controleer-je-een-website-op-gebroken-links' },
+    ],
+  },
+  {
     slug: 'hoe-controleer-je-een-website-op-gebroken-links',
     status: 'published',
     title: 'Hoe controleer je een website op gebroken links?',

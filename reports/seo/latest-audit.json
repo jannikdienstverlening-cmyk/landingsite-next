@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T10:49:44.107Z",
+  "generatedAt": "2026-12-18T08:00:58.029Z",
   "indexableRoutes": [
     {
       "slug": "/",
@@ -21,7 +21,7 @@
     },
     {
       "slug": "/kosten-website-laten-maken",
-      "title": "Wat kost een website laten maken? €79 p/m | Landingsite.nl",
+      "title": "Website laten maken: kosten en offerte vergelijken | €79 p/m",
       "primaryKeyword": "wat kost een website laten maken",
       "canonical": "https://www.landingsite.nl/kosten-website-laten-maken"
     },
@@ -54,6 +54,12 @@
       "title": "Privacybeleid voor klanten en bezoekers | Landingsite.nl",
       "primaryKeyword": "privacybeleid Landingsite.nl",
       "canonical": "https://www.landingsite.nl/privacybeleid"
+    },
+    {
+      "slug": "/blog/wanneer-open-je-een-link-in-een-nieuw-tabblad",
+      "title": "Wanneer open je een link in een nieuw tabblad? | Landingsite.nl",
+      "primaryKeyword": "link openen in nieuw tabblad",
+      "canonical": "https://www.landingsite.nl/blog/wanneer-open-je-een-link-in-een-nieuw-tabblad"
     },
     {
       "slug": "/blog/hoe-controleer-je-een-website-op-gebroken-links",
